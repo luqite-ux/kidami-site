@@ -4,7 +4,9 @@ import type { Product as SupaProduct } from "../hooks/useSupabaseData";
 export type AnyProduct = StaticProduct | SupaProduct;
 
 export function productImage(product: AnyProduct): string {
-  return "image_url" in product ? product.image_url : product.image;
+  if ("image_url" in product && product.image_url) return product.image_url;
+  if ("image" in product && product.image) return product.image;
+  return "";
 }
 
 export function productGallery(product: AnyProduct): string[] {

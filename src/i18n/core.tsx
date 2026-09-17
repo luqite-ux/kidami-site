@@ -10,6 +10,9 @@ import { ja } from "./ja";
 import { ru } from "./ru";
 import { it } from "./it";
 import { ko } from "./ko";
+import { legalByLang, type LegalDict } from "./legal";
+
+export type AppDict = Dict & { legal: LegalDict };
 
 export const langCodes = ["en", "es", "pt", "fr", "ar", "de", "ja", "ru", "it", "ko"] as const;
 export type LangCode = (typeof langCodes)[number];
@@ -29,14 +32,22 @@ export const langNames: Record<LangCode, string> = {
 
 const dictionaries: Record<LangCode, Dict> = { en, es, pt, fr, ar, de, ja, ru, it, ko };
 
-const LangContext = createContext<{ lang: LangCode; d: Dict }>({ lang: "en", d: en });
+function dictFor(lang: LangCode): AppDict {
+  const base = dictionaries[lang] ?? en;
+  return { ...base, legal: legalByLang[lang] ?? legalByLang.en };
+}
+
+const LangContext = createContext<{ lang: LangCode; d: AppDict }>({
+  lang: "en",
+  d: dictFor("en"),
+});
 
 /** Detect language from the first URL segment and expose the dictionary. */
 export function LangProvider({ children }: { children: ReactNode }) {
   const location = useLocation();
   const seg = location.pathname.split("/")[1] as LangCode;
   const lang: LangCode = (langCodes as readonly string[]).includes(seg) ? seg : "en";
-  const d = dictionaries[lang] ?? en;
+  const d = dictFor(lang);
 
   useEffect(() => {
     document.documentElement.lang = lang;

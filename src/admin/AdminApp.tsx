@@ -148,13 +148,17 @@ function ProductsPanel() {
   const [editing, setEditing] = useState<Partial<Product> | null>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadMsg, setUploadMsg] = useState("");
+  const [saveMsg, setSaveMsg] = useState("");
 
   const handleSave = async () => {
     if (!editing) return;
-    if (editing.id) {
-      await update(editing.id, editing);
-    } else {
-      await create(editing as Omit<Product, "id">);
+    setSaveMsg("");
+    const result = editing.id
+      ? await update(editing.id, editing)
+      : await create(editing as Omit<Product, "id">);
+    if (!result) {
+      setSaveMsg("保存失败：图片没有写入数据库。请在 Supabase SQL 编辑器执行 kidami-admin-write.sql 后重试。");
+      return;
     }
     setEditing(null);
   };
@@ -163,14 +167,14 @@ function ProductsPanel() {
     if (!file || !editing) return;
     setUploading(true);
     setUploadMsg("");
-    const { url, error } = await uploadPublicImage(file, "products");
+    const { url, error: upErr } = await uploadPublicImage(file, "products");
     setUploading(false);
-    if (error || !url) {
-      setUploadMsg(error || "上传失败。请确认 Supabase 已创建公开桶 kidami-assets。");
+    if (upErr || !url) {
+      setUploadMsg(upErr || "上传失败。请确认 Supabase 已创建公开桶 kidami-assets。");
       return;
     }
-    setEditing({ ...editing, image_url: url });
-    setUploadMsg("上传成功");
+    setEditing((prev) => (prev ? { ...prev, image_url: url } : prev));
+    setUploadMsg("上传成功，请再点保存");
   };
 
   if (loading) return <p className="text-brand-navy/50">加载中...</p>;
@@ -225,9 +229,10 @@ function ProductsPanel() {
 
           <textarea placeholder="一句话简介" value={editing.tagline || ""} onChange={(e) => setEditing({ ...editing, tagline: e.target.value })}
             className="w-full rounded-2xl border border-brand-navy/10 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none" rows={2} />
-          <div className="flex gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <button onClick={handleSave} className="rounded-full bg-brand-navy px-6 py-2.5 font-bold text-white">保存</button>
             <button onClick={() => setEditing(null)} className="rounded-full border border-brand-navy/20 px-6 py-2.5 font-bold text-brand-navy">取消</button>
+            {saveMsg && <span className="text-sm font-bold text-red-600">{saveMsg}</span>}
           </div>
         </div>
       )}

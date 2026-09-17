@@ -38,14 +38,22 @@ export function useTable<T extends { id: string }>(tableName: string) {
 
   const update = useCallback(
     async (id: string, updates: Partial<T>) => {
+      const rest = { ...(updates as Record<string, unknown>) };
+      delete rest.id;
+      delete rest.created_at;
+      delete rest.updated_at;
       const { data: res, error: err } = await supabase
         .from(tableName)
-        .update(updates as Record<string, unknown>)
+        .update(rest)
         .eq("id", id)
         .select()
         .single();
       if (err) {
         setError(err.message);
+        return null;
+      }
+      if (!res) {
+        setError("保存未生效：数据库拒绝了这次更新（权限策略）。");
         return null;
       }
       setData((prev) => prev.map((d) => (d.id === id ? (res as T) : d)));

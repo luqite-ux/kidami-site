@@ -1,11 +1,11 @@
 import { Link, useLang, withLang } from "../i18n/core";
-import { products, audiences, amazonCta, WALMART_STORE, articles } from "../data/products";
+import { products as staticProducts, audiences, amazonCta, WALMART_STORE, articles } from "../data/products";
 import { ProductCard } from "../components/ProductCard";
 import { StoreButtons } from "../components/StoreButtons";
 import { Icon, Stars } from "../components/Icon";
 import { useSeo } from "../lib/seo";
 import { useReveal } from "../lib/reveal";
-import { useReviews } from "../hooks/useSupabaseData";
+import { useProducts } from "../hooks/useSupabaseData";
 
 const beliefIcons = ["shield", "metal", "award"];
 
@@ -18,7 +18,7 @@ const carouselImgs = [
 export function Home() {
   const { lang, d } = useLang();
   const h = d.home;
-  const liveReviews = useReviews();
+  const { products: liveProducts } = useProducts();
 
   useSeo({
     title:
@@ -139,44 +139,28 @@ export function Home() {
   });
   useReveal();
 
-  const hot = [products[0], products[1], products[2], products[3]];
+  const catalog = liveProducts.length > 0 ? liveProducts : staticProducts;
+  const hot = catalog.slice(0, 4);
   const reviewPhotos = [
-    "/images/cars-open-doors.jpg",
-    "/images/cars-6x6-set.jpg",
-    "/images/ludo-kids-play.jpg",
-    "/images/snakes-ladders.jpg",
+    "/images/reviews/city-heroes.jpg",
+    "/images/reviews/diecast-cars.jpg",
+    "/images/reviews/logic-game.jpg",
+    "/images/reviews/gift-set.jpg",
   ];
-  const displayReviews =
-    liveReviews.length > 0
-      ? liveReviews.slice(0, 8).map((r, i) => ({
-          name: r.name,
-          stars: r.stars,
-          text: r.text,
-          product: r.product_name,
-          photo: r.image_url || reviewPhotos[i % reviewPhotos.length],
-        }))
-      : d.reviews.map((r, i) => ({
-          ...r,
-          photo: reviewPhotos[i % reviewPhotos.length],
-        }));
+  const displayReviews = d.reviews.map((r, i) => ({
+    ...r,
+    photo: reviewPhotos[i % reviewPhotos.length],
+  }));
   const marqueeReviews = [...displayReviews, ...displayReviews];
   const avgRating =
     displayReviews.reduce((sum, r) => sum + r.stars, 0) / Math.max(displayReviews.length, 1);
 
   return (
     <>
-      {/* ============ HERO: one horizontal slogan ============ */}
-      <section className="relative overflow-hidden pt-36 pb-24 lg:pt-48 lg:pb-32">
-        <img
-          src="/images/scene-family-table.jpg"
-          alt={h.hero.imgAlt}
-          fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-ink/80 via-brand-ink/45 to-brand-ink/15" />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl">
+      {/* ============ HERO: kids in frame, products smaller ============ */}
+      <section className="bg-brand-navy pt-28 lg:pt-[104px]">
+        <div className="mx-auto grid max-w-7xl items-stretch lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)]">
+          <div className="flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
             <h1 className="font-display text-3xl font-extrabold leading-snug tracking-tight text-white text-balance sm:text-4xl lg:text-5xl">
               {h.hero.line1}
             </h1>
@@ -185,6 +169,14 @@ export function Home() {
             </p>
             <p className="mt-3 text-lg font-bold text-white/90 sm:text-xl">{h.hero.line3}</p>
             <StoreButtons content="home-hero" className="mt-8 max-w-md" />
+          </div>
+          <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-[560px]">
+            <img
+              src="/images/scene-family-table.jpg"
+              alt={h.hero.imgAlt}
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover object-[center_8%]"
+            />
           </div>
         </div>
       </section>
@@ -273,7 +265,7 @@ export function Home() {
                 key={`${r.name}-${i}`}
                 className="flex w-[320px] shrink-0 flex-col overflow-hidden rounded-3xl border border-brand-navy/8 bg-white shadow-soft sm:w-[380px]"
               >
-                <img src={r.photo} alt="" className="h-40 w-full object-cover" loading="lazy" />
+                <img src={r.photo} alt="" className="h-44 w-full bg-brand-cream object-contain p-3" loading="lazy" />
                 <div className="flex flex-1 flex-col p-6">
                   <Stars rating={r.stars} />
                   <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-brand-navy/75 line-clamp-6">

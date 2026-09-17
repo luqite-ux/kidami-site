@@ -320,9 +320,9 @@ function nav() {
 
 function trustFooter() {
   return `<footer>
-  <p><a href="/about">About Us / Our Story · 关于我们</a></p>
-  <p><a href="/privacy">Privacy Policy · 隐私政策</a></p>
-  <p><a href="/terms">Terms of Service · 服务条款</a></p>
+  <p><a href="/about">About Us / Our Story</a></p>
+  <p><a href="/privacy">Privacy Policy</a></p>
+  <p><a href="/terms">Terms of Service</a></p>
   <p><a href="mailto:support@kidami-ent.com">support@kidami-ent.com</a></p>
 </footer>`;
 }
@@ -371,14 +371,14 @@ ${trustFooter()}`;
 function aboutBody() {
   return `${nav()}
 <main>
-  <h1>About Us / Our Story · 关于我们</h1>
+  <h1>About Us / Our Story</h1>
   <p>A companion of childhood, a keeper of memories. KIDAMI is a children's toy brand founded in 2016. We craft premium, safe, educational toys — die-cast metal cars and magnetic board games — so the toys a child loves can become part of who they become.</p>
   <h2>How we got here</h2>
   <p><strong>2016 — A simple, heartfelt wish.</strong> KIDAMI was born from one idea: give children a toy worth treasuring — worth keeping in both hand and memory. While the toy industry raced toward louder, faster and cheaper, we chose to slow down and make things right.</p>
   <p><strong>The name — Kid + Ami.</strong> KIDAMI comes from two words: Kid, and Ami — French for friend. We are a friend to every child, and a guardian of their childhood memories.</p>
   <p><strong>Today — Trusted worldwide.</strong> Families across Amazon and Walmart now play with KIDAMI toys, and every product still passes individual inspection before it leaves our factory. Materials are zinc-alloy and BPA-free plastics; paints are lead-free; safety files include ASTM F963 and CPC.</p>
   <p>Our mission: crafted with care, delivered with heart, built for joy that lasts. Our vision is more than a brand — a shared symbol of childhood across borders and generations.</p>
-  <p><a href="/privacy">Privacy Policy · 隐私政策</a> · <a href="/terms">Terms of Service · 服务条款</a> · <a href="/contact">Contact</a></p>
+  <p><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/contact">Contact</a></p>
 </main>
 ${trustFooter()}`;
 }
@@ -386,7 +386,7 @@ ${trustFooter()}`;
 function privacyBody() {
   return `${nav()}
 <main>
-  <h1>Privacy Policy · 隐私政策</h1>
+  <h1>Privacy Policy</h1>
   <p>Last updated: August 2026. This Privacy Policy explains how KIDAMI collects, uses and protects personal information when you visit kidami-ent.com.</p>
   <h2>1. Information We Collect</h2>
   <p>We collect contact information when you submit feedback (name, email, topic, message); anonymous usage data about pages visited; and email addresses voluntarily provided for our newsletter.</p>
@@ -411,7 +411,7 @@ ${trustFooter()}`;
 function termsBody() {
   return `${nav()}
 <main>
-  <h1>Terms of Service · 服务条款</h1>
+  <h1>Terms of Service</h1>
   <p>Last updated: August 2026. By using kidami-ent.com you agree to these Terms of Service.</p>
   <h2>1. Acceptance of Terms</h2>
   <p>If you do not agree, discontinue use of the website.</p>
@@ -579,7 +579,7 @@ const pages = {
     jsonLd: [faqPageLd()],
   },
   about: {
-    title: "About Us / Our Story | KIDAMI · 关于我们",
+    title: "About Us / Our Story | KIDAMI",
     description:
       "Founded in 2016, KIDAMI (Kid + Ami, French for friend) crafts premium, safe, educational die-cast cars and magnetic board games. About Us / Our Story.",
     url: `${SITE}/about`,
@@ -625,7 +625,7 @@ const pages = {
     ],
   },
   privacy: {
-    title: "Privacy Policy | KIDAMI · 隐私政策",
+    title: "Privacy Policy | KIDAMI",
     description:
       "KIDAMI privacy policy — how we collect, use and protect your personal information when you visit our website.",
     url: `${SITE}/privacy`,
@@ -638,7 +638,7 @@ const pages = {
     ],
   },
   terms: {
-    title: "Terms of Service | KIDAMI · 服务条款",
+    title: "Terms of Service | KIDAMI",
     description:
       "KIDAMI terms of service — rules for using our website, purchasing products, and interacting with our brand.",
     url: `${SITE}/terms`,
