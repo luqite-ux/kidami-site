@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>KIDAMI 后台使用说明</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      color: #1a2b4a;
+      font-size: 12.5px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 0 0 6px;
+      letter-spacing: 0.5px;
+    }
+    .sub {
+      color: #5a6a82;
+      margin: 0 0 18px;
+      font-size: 13px;
+    }
+    .hero {
+      background: #0f2744;
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+    .hero h1 { color: #fff; }
+    .hero .sub { color: #c9d6e8; }
+    .meta { display: flex; gap: 28px; margin-top: 12px; font-size: 13px; }
+    .meta b { color: #ffc92e; font-weight: 700; }
+    h2 {
+      font-size: 16px;
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #2e6bf0;
+      color: #0f2744;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+    }
+    th, td {
+      border: 1px solid #d7deea;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eef4ff; font-size: 12px; }
+    ol, ul { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin: 4px 0; }
+    .note {
+      background: #fff6e8;
+      border-left: 4px solid #f4581c;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+    }
+    .foot {
+      margin-top: 28px;
+      color: #7a8699;
+      font-size: 11px;
+      border-top: 1px solid #e3e8f0;
+      padding-top: 10px;
+    }
+    code {
+      background: #eef2f8;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>KIDAMI 后台使用说明</h1>
+    <p class="sub">客户交付文档 · 官网内容与产品管理</p>
+    <div class="meta">
+      <div>官网 <b>https://kidami-ent.com</b></div>
+      <div>后台 <b>https://kidami-ent.com/admin</b></div>
+    </div>
+  </div>
+
+  <h2>一、登录信息</h2>
+  <p>后台<strong>没有用户名</strong>，只需输入管理员密码即可登录。</p>
+  <table>
+    <tr><th>项目</th><th>内容</th></tr>
+    <tr><td>后台地址</td><td>https://kidami-ent.com/admin</td></tr>
+    <tr><td>登录方式</td><td>仅密码（无用户名）</td></tr>
+    <tr><td>初始密码</td><td><code>kidami2024</code></td></tr>
+  </table>
+  <div class="note">
+    请在首次登录后立即修改密码，不要继续使用初始密码。请勿将后台地址和密码发到公开群或官网页面。
+  </div>
+  <p>操作：打开后台地址 → 输入初始密码 → 点击「登录」。</p>
+
+  <h2>二、修改密码</h2>
+  <ol>
+    <li>登录后，点击左侧 <strong>「修改密码」</strong></li>
+    <li>填写：当前密码、新密码、确认新密码（新密码至少 6 位）</li>
+    <li>点击 <strong>「保存新密码」</strong></li>
+    <li>下次登录请使用新密码</li>
+  </ol>
+  <p>若忘记新密码，请联系建站方协助重置。</p>
+
+  <h2>三、功能说明</h2>
+  <table>
+    <tr><th>菜单</th><th>用途</th></tr>
+    <tr><td>产品管理</td><td>新增 / 编辑 / 删除产品（名称、分类、年龄、价格、图片、Amazon / Walmart 链接等）</td></tr>
+    <tr><td>文章管理</td><td>管理学习与内容文章，控制是否发布</td></tr>
+    <tr><td>评论审核</td><td>审核前台展示的买家评价</td></tr>
+    <tr><td>SEO 设置</td><td>设置各页面标题、描述、关键词</td></tr>
+    <tr><td>GEO 设置</td><td>地区相关展示配置</td></tr>
+    <tr><td>站点设置</td><td>网站名称、联系邮箱、店铺链接等全局信息</td></tr>
+    <tr><td>修改密码</td><td>更换管理员密码</td></tr>
+    <tr><td>退出登录</td><td>安全退出后台</td></tr>
+  </table>
+
+  <h2>四、产品管理操作要点</h2>
+  <ul>
+    <li>点击 <strong>「+ 新建产品」</strong> 添加商品</li>
+    <li>点击列表中的产品可进行编辑</li>
+    <li>Amazon、Walmart 购买按钮会跳转到对应官方店铺，请填写正确的商品或店铺链接</li>
+  </ul>
+
+  <h2>五、使用注意</h2>
+  <ol>
+    <li>后台仅负责网站内容与展示，<strong>不处理收款和物流</strong>。购物、发货、退货均通过 Amazon / Walmart 完成。</li>
+    <li>修改产品或文章后，刷新前台 https://kidami-ent.com 即可查看效果。如页面未更新，可按 Ctrl+F5 强制刷新。</li>
+    <li>请妥善保管新密码，仅限内部管理人员使用。</li>
+  </ol>
+
+  <p class="foot">KIDAMI · kidami-ent.com · 后台使用说明（客户交付版）</p>
+</body>
+</html>

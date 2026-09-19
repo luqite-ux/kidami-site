@@ -62,8 +62,8 @@ export const pt: Dict = {
       titleB: "Infância,",
       titleC: "Um Guardião de",
       titleD: "Memórias.",
-      line1: "Brinquedos que valem a pena guardar.",
-      line2: "Liga de zinco. Feito à mão. Feito para durar.",
+      line1: "Um companheiro da infância, um guardião de memórias.",
+      line2: "Carrinhos premium em liga de zinco e jogos de tabuleiro magnéticos.",
       line3: "KIDAMI — um amigo das crianças desde 2016.",
       subtitle:
         "Carrinhos de metal fundido e jogos de tabuleiro magnéticos — seguros por certificação, amados pelas crianças, confiados por mais de 110.000 famílias no mundo.",
@@ -85,8 +85,8 @@ export const pt: Dict = {
     ],
     brandIntro: {
       title: "Brinquedos que valem a pena guardar.",
-      p1: "Os carros die-cast KIDAMI e os jogos de tabuleiro magnéticos são feitos de liga de zinco premium com materiais seguros e sem BPA. Para idades a partir de 3 anos, cada peça é testada segundo ASTM F963 e CPC — sem pilhas, sem atalhos, só qualidade que dura.",
-      p2: "Desde 2016 criamos brinquedos para brincar, para memórias e para uma infância que vale a pena guardar.",
+      p1: "Os carros die-cast KIDAMI e os jogos de tabuleiro magnéticos são feitos de liga de zinco premium com materiais seguros e sem BPA. Para idades a partir de 3 anos, cada peça é testada segundo ASTM F963 e CPC. Sem pilhas. Sem atalhos. Só qualidade que dura.",
+      p2: "Desde 2016 criamos brinquedos para brincar, para memórias e para uma infância que vale a pena guardar. Compre nos anúncios oficiais da Amazon e da Walmart — com rastreio e devoluções em 30 dias.",
       p3: "KIDAMI — Kid + Ami. Um amigo das crianças, um guardião da infância.",
     },
     belief: {

@@ -339,9 +339,9 @@ function faqHtml() {
 function homeBody() {
   return `${nav()}
 <main>
-  <h1>Toys Worth Keeping. Die Cast Metal Toy Cars &amp; Magnetic Travel Board Games</h1>
+  <h1>A Companion of Childhood, A Keeper of Memories. Premium zinc-alloy toy cars &amp; magnetic board games</h1>
   <p>KIDAMI crafts premium zinc-alloy die cast metal toy cars for ages 3+ — pull back cars with opening doors, 1:64 diecast gift sets with storage cases — and magnetic travel board games for ages 6+, including ludo board games and snakes and ladders. Every batch is tested to ASTM F963 and issued a CPC certificate; we also align with CPSIA and EU EN71. Shop official listings on Amazon and Walmart with 30-day marketplace returns.</p>
-  <p>Since 2016 we have made toys for play, for memories, and for a childhood worth keeping. The name KIDAMI comes from Kid + Ami — French for friend. We are a friend to children and a guardian of their childhood. Toys Worth Keeping. Zinc-alloy. Hand-crafted. Built to last. KIDAMI — a friend to children since 2016.</p>
+  <p>Since 2016 we have made toys for play, for memories, and for a childhood worth keeping. The name KIDAMI comes from Kid + Ami — French for friend. We are a friend to children and a guardian of their childhood. Toys Worth Keeping. Premium zinc-alloy toy cars &amp; magnetic board games. KIDAMI — a friend to children since 2016.</p>
   <p>Die-cast cars use a pull-back friction motor, so there are no batteries, no chargers, and no battery compartments. Magnetic boards fold flat and keep pieces in place on planes, trains and restaurant tables — screen-free travel play that actually survives the trip. Parents, grandparents and collectors use KIDAMI as birthday gifts, family-night games and first metal-car collections.</p>
   <h2>STEM &amp; Learning articles</h2>
   <p>Practical guides for parents, grounded in child-development research. The health-check crawler and families can open each article from the homepage.</p>

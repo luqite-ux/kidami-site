@@ -46,7 +46,7 @@ export const en = {
   },
   common: {
     ages: "Ages",
-    buyAmazon: "Buy on Amazon",
+    buyAmazon: "Shop on Amazon",
     alsoWalmart: "Also on Walmart",
     shopWalmart: "Shop on Walmart",
     explore: "Explore",
@@ -63,8 +63,8 @@ export const en = {
       titleB: "Childhood,",
       titleC: "A Keeper of",
       titleD: "Memories.",
-      line1: "Toys Worth Keeping.",
-      line2: "Zinc-alloy. Hand-crafted. Built to last.",
+      line1: "A Companion of Childhood, A Keeper of Memories.",
+      line2: "Premium zinc-alloy toy cars & magnetic board games.",
       line3: "KIDAMI — a friend to children since 2016.",
       subtitle: "Die-cast cars and magnetic games — made for real play.",
       ctaExplore: "Explore Our World",
@@ -73,7 +73,7 @@ export const en = {
       ratingReviews: "110,000+ happy families",
       alsoWalmart: "Shop on Walmart",
       imgAlt:
-        "Two children playing KIDAMI board games and die cast cars together in a bright living room",
+        "KIDAMI magnetic board games and zinc-alloy toy cars arranged on a sunlit play table",
       badgeMetal: "Real Die Cast Metal",
       badgePull: "Pull Back · No Batteries",
     },
@@ -85,8 +85,8 @@ export const en = {
     ],
     brandIntro: {
       title: "Toys Worth Keeping.",
-      p1: "KIDAMI die-cast cars and magnetic board games are crafted from premium zinc-alloy with child-safe, BPA-free materials. Designed for ages 3 and above, each piece is tested to meet ASTM F963 and CPC safety standards — no batteries, no shortcuts, just quality that lasts. Pull-back cars with opening doors and 1:64 gift sets sit alongside magnetic ludo and snakes and ladders built for planes, trains and family tables.",
-      p2: "Since 2016, we've been creating toys for play, for memories, and for a childhood worth keeping. Official listings ship from Amazon and Walmart with marketplace tracking and 30-day returns.",
+      p1: "KIDAMI die-cast cars and magnetic board games are crafted from premium zinc-alloy with child-safe, BPA-free materials. Designed for ages 3 and above, each piece is tested to meet ASTM F963 and CPC safety standards. No batteries. No shortcuts. Just quality that lasts.",
+      p2: "Since 2016, we've been creating toys for play, for memories, and for a childhood worth keeping. Shop official listings on Amazon and Walmart — with tracking and 30-day returns.",
       p3: "KIDAMI — Kid + Ami. A friend to children, a guardian of their childhood.",
     },
     belief: {

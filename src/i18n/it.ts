@@ -61,8 +61,8 @@ export const it: Dict = {
       titleB: "infanzia,",
       titleC: "un custode dei",
       titleD: "ricordi.",
-      line1: "Giocattoli che vale la pena tenere.",
-      line2: "Lega di zinco. Fatto a mano. Costruito per durare.",
+      line1: "Un compagno dell’infanzia, un custode dei ricordi.",
+      line2: "Macchinine premium in lega di zinco e giochi da tavolo magnetici.",
       line3: "KIDAMI — un amico dei bambini dal 2016.",
       subtitle: "Auto giocattolo in metallo pressofuso e giochi da tavolo magnetici — sicuri per certificazione, amati dai bambini, scelti da oltre 110.000 famiglie in tutto il mondo.",
       ctaExplore: "Esplora il nostro mondo",
@@ -82,8 +82,8 @@ export const it: Dict = {
     ],
     brandIntro: {
       title: "Giocattoli che vale la pena tenere.",
-      p1: "Le macchinine pressofuse KIDAMI e i giochi da tavolo magnetici sono in lega di zinco premium, con materiali sicuri e senza BPA. Dai 3 anni, ogni pezzo è testato ASTM F963 e CPC: niente batterie, niente scorciatoie, solo qualità che dura.",
-      p2: "Dal 2016 creiamo giocattoli per il gioco, per i ricordi e per un’infanzia che vale la pena tenere.",
+      p1: "Le macchinine pressofuse KIDAMI e i giochi da tavolo magnetici sono in lega di zinco premium, con materiali sicuri e senza BPA. Dai 3 anni, ogni pezzo è testato ASTM F963 e CPC. Niente batterie. Niente scorciatoie. Solo qualità che dura.",
+      p2: "Dal 2016 creiamo giocattoli per il gioco, per i ricordi e per un’infanzia che vale la pena tenere. Acquista sulle schede ufficiali Amazon e Walmart — con tracciamento e resi in 30 giorni.",
       p3: "KIDAMI — Kid + Ami. Un amico dei bambini, un custode della loro infanzia.",
     },
     belief: {

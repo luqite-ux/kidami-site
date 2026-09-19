@@ -62,8 +62,8 @@ export const fr: Dict = {
       titleB: "Enfance,",
       titleC: "Un Gardien de",
       titleD: "Souvenirs.",
-      line1: "Des jouets qui valent d’être gardés.",
-      line2: "Alliage de zinc. Fait main. Conçu pour durer.",
+      line1: "Un compagnon d’enfance, un gardien de souvenirs.",
+      line2: "Voitures jouets premium en alliage de zinc et jeux de société magnétiques.",
       line3: "KIDAMI — un ami des enfants depuis 2016.",
       subtitle:
         "Voitures miniatures en métal moulé et jeux de société magnétiques — sûrs par certification, adorés des enfants, plébiscités par plus de 110 000 familles dans le monde.",
@@ -85,8 +85,8 @@ export const fr: Dict = {
     ],
     brandIntro: {
       title: "Des jouets qui valent d’être gardés.",
-      p1: "Les voitures moulées KIDAMI et les jeux de société magnétiques sont fabriqués en alliage de zinc premium, avec des matériaux sans BPA, sûrs pour les enfants. Dès 3 ans, chaque pièce est testée ASTM F963 et CPC — sans piles, sans raccourcis, une qualité qui dure.",
-      p2: "Depuis 2016, nous créons des jouets pour jouer, pour les souvenirs, et pour une enfance qui mérite d’être gardée.",
+      p1: "Les voitures moulées KIDAMI et les jeux de société magnétiques sont fabriqués en alliage de zinc premium, avec des matériaux sans BPA, sûrs pour les enfants. Dès 3 ans, chaque pièce est testée ASTM F963 et CPC. Sans piles. Sans raccourcis. Une qualité qui dure.",
+      p2: "Depuis 2016, nous créons des jouets pour jouer, pour les souvenirs, et pour une enfance qui mérite d’être gardée. Achetez sur les fiches officielles Amazon et Walmart — avec suivi et retours sous 30 jours.",
       p3: "KIDAMI — Kid + Ami. Un ami des enfants, un gardien de leur enfance.",
     },
     belief: {

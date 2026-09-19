@@ -157,25 +157,25 @@ export function Home() {
 
   return (
     <>
-      {/* ============ HERO: kids in frame, products smaller ============ */}
+      {/* ============ HERO ============ */}
       <section className="bg-brand-navy pt-28 lg:pt-[104px]">
         <div className="mx-auto grid max-w-7xl items-stretch lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)]">
           <div className="flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-            <h1 className="font-display text-3xl font-extrabold leading-snug tracking-tight text-white text-balance sm:text-4xl lg:text-5xl">
+            <h1 className="font-display text-[1.85rem] font-extrabold leading-snug tracking-tight text-white text-balance sm:text-4xl lg:text-[2.75rem]">
               {h.hero.line1}
             </h1>
             <p className="mt-4 font-display text-xl font-bold text-brand-yellow sm:text-2xl">
               {h.hero.line2}
             </p>
             <p className="mt-3 text-lg font-bold text-white/90 sm:text-xl">{h.hero.line3}</p>
-            <StoreButtons content="home-hero" className="mt-8 max-w-md" />
+            <StoreButtons content="home-hero" className="mt-8 max-w-lg" />
           </div>
           <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-[560px]">
             <img
-              src="/images/scene-family-table.jpg"
+              src="/images/hero-play-table.png"
               alt={h.hero.imgAlt}
               fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover object-[center_8%]"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
           </div>
         </div>
@@ -227,7 +227,7 @@ export function Home() {
               controls
               playsInline
               preload="metadata"
-              poster="/images/scene-family-table.jpg"
+              poster="/images/video-poster.jpg"
               aria-label={h.video.videoAlt}
             >
               <source src="/videos/brand.mp4" type="video/mp4" />

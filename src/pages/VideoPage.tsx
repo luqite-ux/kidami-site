@@ -34,7 +34,7 @@ export function VideoPage() {
             playsInline
             loop
             preload="metadata"
-            poster="/images/scene-family-table.jpg"
+            poster="/images/video-poster.jpg"
             aria-label={d.home.video.videoAlt}
           >
             <source src="/videos/brand.mp4" type="video/mp4" />

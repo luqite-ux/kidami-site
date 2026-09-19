@@ -62,8 +62,8 @@ export const es: Dict = {
       titleB: "Infancia,",
       titleC: "un Guardián de",
       titleD: "Recuerdos.",
-      line1: "Juguetes que merecen quedarse.",
-      line2: "Aleación de zinc. Hecho a mano. Hecho para durar.",
+      line1: "Un compañero de la infancia, un guardián de recuerdos.",
+      line2: "Coches de juguete premium de aleación de zinc y juegos de mesa magnéticos.",
       line3: "KIDAMI — un amigo de los niños desde 2016.",
       subtitle:
         "Coches de juguete de metal fundido y juegos de mesa magnéticos — seguros por certificación, amados por los niños, con la confianza de más de 110,000 familias en todo el mundo.",
@@ -85,8 +85,8 @@ export const es: Dict = {
     ],
     brandIntro: {
       title: "Juguetes que merecen quedarse.",
-      p1: "Los coches de fundición KIDAMI y los juegos de mesa magnéticos se fabrican con aleación de zinc premium y materiales libres de BPA, seguros para niños. Diseñados para 3 años o más, cada pieza se prueba según ASTM F963 y CPC: sin pilas, sin atajos, solo calidad que dura.",
-      p2: "Desde 2016 creamos juguetes para jugar, para los recuerdos y para una infancia que merece quedarse.",
+      p1: "Los coches de fundición KIDAMI y los juegos de mesa magnéticos se fabrican con aleación de zinc premium y materiales libres de BPA, seguros para niños. Diseñados para 3 años o más, cada pieza se prueba según ASTM F963 y CPC. Sin pilas. Sin atajos. Solo calidad que dura.",
+      p2: "Desde 2016 creamos juguetes para jugar, para los recuerdos y para una infancia que merece quedarse. Compra en los listados oficiales de Amazon y Walmart — con seguimiento y devoluciones en 30 días.",
       p3: "KIDAMI — Kid + Ami. Un amigo de los niños, un guardián de su infancia.",
     },
     belief: {

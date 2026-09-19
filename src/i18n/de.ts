@@ -61,8 +61,8 @@ export const de: Dict = {
       titleB: "Kindheit,",
       titleC: "ein Hüter der",
       titleD: "Erinnerungen.",
-      line1: "Spielzeug, das man behält.",
-      line2: "Zinklegierung. Handgefertigt. Gebaut fürs Leben.",
+      line1: "Ein Begleiter der Kindheit, ein Hüter der Erinnerungen.",
+      line2: "Premium-Spielzeugautos aus Zinklegierung & magnetische Brettspiele.",
       line3: "KIDAMI — ein Freund der Kinder seit 2016.",
       subtitle: "Die-Cast-Metallautos und magnetische Brettspiele — sicher durch Zertifizierung, geliebt von Kindern, vertraut von über 110.000 Familien weltweit.",
       ctaExplore: "Entdecke unsere Welt",
@@ -77,8 +77,8 @@ export const de: Dict = {
     trust: ["EN71 · ASTM F963 zertifiziert", "110.000+ glückliche Familien weltweit", "BPA-freie Materialien", "Einzeln geprüft"],
     brandIntro: {
       title: "Spielzeug, das man behält.",
-      p1: "KIDAMI-Druckgussautos und Magnet-Brettspiele entstehen aus Premium-Zinklegierung und BPA-freien, kindersicheren Materialien. Ab 3 Jahren, geprüft nach ASTM F963 und CPC — ohne Batterien, ohne Abkürzungen, Qualität die bleibt.",
-      p2: "Seit 2016 machen wir Spielzeug zum Spielen, für Erinnerungen und für eine Kindheit, die man behält.",
+      p1: "KIDAMI-Druckgussautos und Magnet-Brettspiele entstehen aus Premium-Zinklegierung und BPA-freien, kindersicheren Materialien. Ab 3 Jahren, geprüft nach ASTM F963 und CPC. Keine Batterien. Keine Abkürzungen. Qualität, die bleibt.",
+      p2: "Seit 2016 machen wir Spielzeug zum Spielen, für Erinnerungen und für eine Kindheit, die man behält. Offizielle Angebote bei Amazon und Walmart — mit Sendungsverfolgung und 30-Tage-Rückgabe.",
       p3: "KIDAMI — Kid + Ami. Ein Freund der Kinder, ein Hüter ihrer Kindheit.",
     },
     belief: {

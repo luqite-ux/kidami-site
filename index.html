@@ -2,6 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var langs = ["es", "pt", "fr", "ar", "de", "ja", "ru", "it", "ko"];
+        var seg = location.pathname.split("/")[1];
+        if (langs.indexOf(seg) !== -1) {
+          document.documentElement.lang = seg;
+          document.documentElement.dir = seg === "ar" ? "rtl" : "ltr";
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KIDAMI — Die Cast Metal Toy Cars & Magnetic Travel Board Games for Kids</title>
     <meta name="description" content="KIDAMI crafts die cast metal toy cars (ages 3+) — pull back cars with opening doors, 1:64 diecast cars gift sets — and magnetic travel board games (ages 6+) like ludo and snakes and ladders. ASTM F963 & CPC certified." />
@@ -64,7 +74,7 @@
       "name": "KIDAMI",
       "url": "https://kidami-ent.com/",
       "logo": "https://kidami-ent.com/logo.png",
-      "slogan": "Toys Worth Keeping. A friend to children since 2016.",
+      "slogan": "A Companion of Childhood, A Keeper of Memories.",
       "description": "KIDAMI is a children's toy brand founded in 2016, specializing in die cast metal toy cars (ages 3+) and magnetic educational board games (ages 6+). All products meet ASTM F963 and CPC safety standards. Available on Amazon and Walmart.",
       "foundingDate": "2016",
       "brand": { "@type": "Brand", "name": "KIDAMI" },
@@ -112,9 +122,9 @@
         </nav>
       </header>
       <main>
-        <h1>Toys Worth Keeping. Die Cast Metal Toy Cars &amp; Magnetic Travel Board Games</h1>
+        <h1>A Companion of Childhood, A Keeper of Memories. Premium zinc-alloy toy cars &amp; magnetic board games</h1>
         <p>KIDAMI crafts zinc-alloy die cast metal toy cars for ages 3+ — pull back cars with opening doors, 1:64 diecast gift sets — and magnetic travel board games for ages 6+, including ludo and snakes and ladders. Founded in 2016. ASTM F963, CPSIA, EN71 and CPC certified. Official listings on Amazon and Walmart.</p>
-        <p>KIDAMI — Kid + Ami, French for friend. A companion of childhood, a keeper of memories. Toys Worth Keeping. Zinc-alloy. Hand-crafted. Built to last.</p>
+        <p>KIDAMI — Kid + Ami, French for friend. A companion of childhood, a keeper of memories. Toys Worth Keeping. Premium zinc-alloy toy cars &amp; magnetic board games.</p>
         <h2>STEM &amp; Learning articles</h2>
         <ul>
           <li><a href="/learn/die-cast-cars-fine-motor-stem">How Die Cast Metal Toy Cars Build Fine Motor Skills and STEM Thinking</a></li>

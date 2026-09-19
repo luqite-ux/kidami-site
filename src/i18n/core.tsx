@@ -49,6 +49,11 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const lang: LangCode = (langCodes as readonly string[]).includes(seg) ? seg : "en";
   const d = dictFor(lang);
 
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }
+
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
