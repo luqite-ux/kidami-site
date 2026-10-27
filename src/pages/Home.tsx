@@ -105,21 +105,15 @@ export function Home() {
           itemListElement: [
             {
               "@type": "Offer",
-              itemOffered: {
-                "@type": "Product",
-                name: "Die Cast Metal Toy Cars",
-                description: "Pull back cars with opening doors for ages 3+",
-                audience: { "@type": "PeopleAudience", suggestedMinAge: "3" },
-              },
+              name: "Die Cast Metal Toy Cars",
+              description: "Pull back cars with opening doors for ages 3+",
+              url: "https://kidami-ent.com/products?cat=cars",
             },
             {
               "@type": "Offer",
-              itemOffered: {
-                "@type": "Product",
-                name: "Magnetic Board Games",
-                description: "Travel board games like Ludo and Snakes & Ladders for ages 6+",
-                audience: { "@type": "PeopleAudience", suggestedMinAge: "6" },
-              },
+              name: "Magnetic Board Games",
+              description: "Travel board games like Ludo and Snakes & Ladders for ages 6+",
+              url: "https://kidami-ent.com/products?cat=games",
             },
           ],
         },
