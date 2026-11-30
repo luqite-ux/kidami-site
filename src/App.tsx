@@ -18,6 +18,7 @@ import { Faq } from "./pages/Faq";
 import { VideoPage } from "./pages/VideoPage";
 import { Wholesale } from "./pages/Wholesale";
 import { VisitTracker } from "./lib/visitTracker";
+import { ChristmasAtmosphere } from "./components/ChristmasAtmosphere";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -58,6 +59,7 @@ export default function App() {
     <LangProvider>
       <ScrollToTop />
       <VisitTracker />
+      <ChristmasAtmosphere />
       <Navbar />
       <main>
         <Routes>

@@ -6,6 +6,7 @@ import { Icon, Stars } from "../components/Icon";
 import { useSeo } from "../lib/seo";
 import { useReveal } from "../lib/reveal";
 import { useProducts } from "../hooks/useSupabaseData";
+import { christmasCopy, useChristmasSeason } from "../season/christmas";
 
 const beliefIcons = ["shield", "metal", "award"];
 
@@ -18,6 +19,8 @@ const carouselImgs = [
 export function Home() {
   const { lang, d } = useLang();
   const h = d.home;
+  const xmas = useChristmasSeason();
+  const xmasCopy = christmasCopy(lang);
   const { products: liveProducts } = useProducts();
 
   useSeo({
@@ -152,58 +155,102 @@ export function Home() {
   return (
     <>
       {/* ============ HERO ============ */}
-      <section className="bg-brand-navy pt-28 lg:pt-[104px]">
-        <div className="mx-auto grid max-w-7xl items-stretch lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)]">
-          <div className="flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-            <h1 className="font-display text-[1.85rem] font-extrabold leading-snug tracking-tight text-white text-balance sm:text-4xl lg:text-[2.75rem]">
-              {h.hero.line1}
-            </h1>
-            <p className="mt-4 font-display text-xl font-bold text-brand-yellow sm:text-2xl">
-              {h.hero.line2}
-            </p>
-            <p className="mt-3 text-lg font-bold text-white/90 sm:text-xl">{h.hero.line3}</p>
-            <StoreButtons content="home-hero" className="mt-8 max-w-lg" />
-          </div>
-          <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-[560px]">
+      {xmas ? (
+        <section className="bg-[#f6efe6] pt-[100px] sm:pt-28 lg:pt-[108px]">
+          <div className="relative min-h-[460px] sm:min-h-[600px] lg:min-h-[min(760px,calc(100vh-108px))]">
             <img
-              src="/images/hero-play-table.png"
-              alt={h.hero.imgAlt}
+              src="/images/christmas-hero.jpg"
+              alt={xmasCopy.heroAlt}
               fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              className="absolute inset-0 h-full w-full object-cover object-[68%_72%] sm:object-[center_42%]"
             />
-          </div>
-        </div>
-      </section>
-
-      {/* ============ BRAND INTRO (below banner, above products) ============ */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="reveal mx-auto max-w-3xl text-center">
-          <h2 className="font-display text-3xl font-extrabold text-brand-navy sm:text-4xl text-balance">
-            {h.brandIntro.title}
-          </h2>
-          <p className="mt-6 text-lg leading-relaxed text-brand-navy/70">{h.brandIntro.p1}</p>
-          <p className="mt-4 text-lg leading-relaxed text-brand-navy/70">{h.brandIntro.p2}</p>
-          <p className="mt-5 font-display text-xl font-extrabold text-brand-navy">{h.brandIntro.p3}</p>
-        </div>
-      </section>
-
-      {/* ============ BELIEF: quote + 3 pillars ============ */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
-        <p className="reveal mx-auto max-w-2xl text-center font-display text-3xl font-extrabold leading-snug text-brand-navy sm:text-4xl text-balance">
-          “{h.belief.quote}”
-        </p>
-        <div className="reveal mt-12 grid gap-6 sm:grid-cols-3">
-          {h.belief.cols.map((c, i) => (
-            <div key={c.title} className="rounded-3xl bg-white p-7 text-center shadow-soft">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-cream">
-                <Icon name={beliefIcons[i]} className="h-6 w-6 text-brand-orange" />
-              </span>
-              <h3 className="mt-4 font-display text-lg font-extrabold text-brand-navy">{c.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-brand-navy/60">{c.desc}</p>
+            <div className="absolute inset-x-0 top-[30%] z-10 flex justify-center px-4 sm:top-[16%] lg:top-[15%]">
+              <div className="w-full max-w-3xl text-center">
+                <h1 className="mx-auto max-w-[14em] font-display text-[1.45rem] font-extrabold leading-[1.15] tracking-tight text-brand-navy text-balance [text-shadow:0_1px_0_rgba(255,248,240,0.8)] sm:text-5xl lg:text-[3.15rem]">
+                  {h.hero.line1}
+                </h1>
+                <p className="mx-auto mt-3 max-w-xl font-display text-base font-bold text-brand-navy sm:mt-4 sm:text-2xl">
+                  {h.hero.line2}
+                </p>
+                <StoreButtons content="home-hero" size="lg" className="mx-auto mt-6 w-full max-w-md sm:mt-8" />
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : (
+        <section className="bg-brand-navy pt-28 lg:pt-[104px]">
+          <div className="mx-auto grid max-w-7xl items-stretch lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)]">
+            <div className="flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+              <h1 className="font-display text-[1.85rem] font-extrabold leading-snug tracking-tight text-white text-balance sm:text-4xl lg:text-[2.75rem]">
+                {h.hero.line1}
+              </h1>
+              <p className="mt-4 font-display text-xl font-bold text-brand-yellow sm:text-2xl">
+                {h.hero.line2}
+              </p>
+              <p className="mt-3 text-lg font-bold text-white/90 sm:text-xl">{h.hero.line3}</p>
+              <StoreButtons content="home-hero" className="mt-8 max-w-lg" />
+            </div>
+            <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-[560px]">
+              <img
+                src="/images/hero-play-table.png"
+                alt={h.hero.imgAlt}
+                fetchPriority="high"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {xmas ? (
+        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+          <div className="reveal mx-auto max-w-3xl text-center">
+            <h2 className="font-display text-3xl font-extrabold text-brand-navy sm:text-4xl text-balance">
+              {h.brandIntro.title}
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-brand-navy/75">{xmasCopy.intro}</p>
+            <ul className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-10">
+              {xmasCopy.points.map((point) => (
+                <li key={point} className="flex items-center gap-2 font-display text-base font-extrabold text-brand-navy sm:text-lg">
+                  <Icon name="check" className="h-4 w-4 shrink-0 text-[#1d6b45]" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm font-semibold tracking-wide text-brand-navy/45">“{h.belief.quote}”</p>
+          </div>
+        </section>
+      ) : (
+        <>
+          <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+            <div className="reveal mx-auto max-w-3xl text-center">
+              <h2 className="font-display text-3xl font-extrabold text-brand-navy sm:text-4xl text-balance">
+                {h.brandIntro.title}
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-brand-navy/70">{h.brandIntro.p1}</p>
+              <p className="mt-4 text-lg leading-relaxed text-brand-navy/70">{h.brandIntro.p2}</p>
+              <p className="mt-5 font-display text-xl font-extrabold text-brand-navy">{h.brandIntro.p3}</p>
+            </div>
+          </section>
+
+          <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
+            <p className="reveal mx-auto max-w-2xl text-center font-display text-3xl font-extrabold leading-snug text-brand-navy sm:text-4xl text-balance">
+              “{h.belief.quote}”
+            </p>
+            <div className="reveal mt-12 grid gap-6 sm:grid-cols-3">
+              {h.belief.cols.map((c, i) => (
+                <div key={c.title} className="rounded-3xl bg-white p-7 text-center shadow-soft">
+                  <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-cream">
+                    <Icon name={beliefIcons[i]} className="h-6 w-6 text-brand-orange" />
+                  </span>
+                  <h3 className="mt-4 font-display text-lg font-extrabold text-brand-navy">{c.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-navy/60">{c.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
 
       {/* ============ VIDEO (above reviews) ============ */}
       <section className="bg-brand-cream py-16 lg:py-20">
@@ -278,8 +325,9 @@ export function Home() {
         </div>
       </section>
 
+      <div className="flex flex-col">
       {/* ============ AUDIENCE ENTRANCES (4 cards) ============ */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section className={`mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24 ${xmas ? "order-2" : "order-1"}`}>
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-orange">{h.audiences.eyebrow}</p>
           <h2 className="mt-3 font-display text-4xl font-extrabold text-brand-navy sm:text-5xl text-balance">
@@ -328,7 +376,7 @@ export function Home() {
       </section>
 
       {/* ============ BESTSELLERS — store buttons only top-right ============ */}
-      <section className="bg-brand-cream py-16 lg:py-24">
+      <section className={`bg-brand-cream py-16 lg:py-24 ${xmas ? "order-1" : "order-2"}`}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="reveal flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-xl">
@@ -357,6 +405,7 @@ export function Home() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* ============ STEM ARTICLES (homepage links to article URLs) ============ */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">

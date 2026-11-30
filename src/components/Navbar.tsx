@@ -4,6 +4,7 @@ import { Link, NavLink, useLang, langCodes, langNames, stripLang, withLang, type
 import { Icon } from "./Icon";
 import { AMAZON_STORE } from "../data/products";
 import { StoreButtons } from "./StoreButtons";
+import { christmasCopy, useChristmasSeason } from "../season/christmas";
 
 function LanguageMenu() {
   const [open, setOpen] = useState(false);
@@ -65,6 +66,46 @@ function LanguageMenu() {
   );
 }
 
+function SantaHat() {
+  return (
+    <svg className="xmas-hat" viewBox="0 0 72 56" aria-hidden="true">
+      <path d="M16 46c6-20 16-32 38-28l5 9C40 24 30 34 24 48" fill="#d0122d" />
+      <ellipse cx="57" cy="20" rx="9" ry="8" fill="#fff" />
+      <path d="M6 42h30a5 5 0 0 1 0 10H6a5 5 0 0 1 0-10z" fill="#fff" />
+    </svg>
+  );
+}
+
+function Holly() {
+  return (
+    <svg className="h-7 w-7 shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M8 18c-4-1-6-6-4-9 3-1 7 1 8 5-3 1-3 3-4 4z" fill="#1d6b45" />
+      <path d="M24 18c4-1 6-6 4-9-3-1-7 1-8 5 3 1 3 3 4 4z" fill="#145c38" />
+      <path d="M16 20c-1-5-1-9 2-12 2 4 2 8 0 12-2 0-2 0-2 0z" fill="#1d6b45" />
+      <circle cx="13" cy="20" r="2.2" fill="#d0122d" />
+      <circle cx="17.5" cy="22" r="2.2" fill="#b10e26" />
+      <circle cx="15" cy="17.2" r="1.7" fill="#e23b3b" />
+    </svg>
+  );
+}
+
+const BAUBLE_COLORS = ["red", "gold", "green", "gold", "red", "green", "gold", "red", "green", "gold", "red", "green", "gold", "red", "green", "gold"] as const;
+
+function NavBaubles() {
+  return (
+    <div className="xmas-baubles" aria-hidden="true">
+      <span className="xmas-bauble-cord" />
+      {BAUBLE_COLORS.map((color, i) => (
+        <span
+          key={`${color}-${i}`}
+          className={`xmas-bauble xmas-bauble-${color} ${i % 4 === 3 ? "xmas-bauble-star" : ""}`}
+          style={{ left: `${((i + 0.5) / BAUBLE_COLORS.length) * 100}%`, animationDelay: `${(i % 5) * 0.35}s` }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function SearchBox({ className = "", onDone }: { className?: string; onDone?: () => void }) {
   const { lang, d } = useLang();
   const navigate = useNavigate();
@@ -102,7 +143,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const { d } = useLang();
+  const { lang, d } = useLang();
+  const xmas = useChristmasSeason();
+  const notices = xmas ? [christmasCopy(lang).ribbon, ...d.topBar.slice(1)] : d.topBar;
 
   const links = [
     { to: "/products", label: d.nav.products },
@@ -125,22 +168,27 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/* announcement bar */}
-      <div className="bg-brand-navy text-white">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-center gap-x-8 gap-y-1 overflow-hidden px-4 text-[11px] font-bold uppercase tracking-wider sm:px-6 lg:px-8">
-          {d.topBar.map((t, i) => (
+      <div className={xmas ? "xmas-ribbon text-white" : "bg-brand-navy text-white"}>
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-center gap-x-6 gap-y-1 overflow-hidden px-4 text-[11px] font-bold uppercase tracking-wider sm:px-6 lg:px-8">
+          {xmas && <span aria-hidden="true" className="text-sm text-[#ffe08a]">❄</span>}
+          {notices.map((t, i) => (
             <span key={t} className={`flex items-center gap-1.5 ${i > 0 ? "hidden sm:flex" : ""}`}>
-              <Icon name={["shield", "check", "gift"][i] ?? "check"} className="h-3 w-3 text-brand-yellow" />
+              <Icon name={(xmas ? ["gift", "check", "gift"] : ["shield", "check", "gift"])[i] ?? "check"} className="h-3 w-3 text-brand-yellow" />
               {t}
             </span>
           ))}
+          {xmas && <span aria-hidden="true" className="hidden text-sm text-[#ffe08a] sm:inline">🎁</span>}
         </div>
       </div>
 
       {/* main nav — always solid for visibility */}
-      <div className={`bg-white transition-shadow duration-300 ${scrolled || open ? "shadow-soft" : "shadow-xs"}`}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-8">
-          <Link to="/" className="flex shrink-0 items-center" aria-label="KIDAMI home">
+      <div className={`relative bg-white transition-shadow duration-300 ${xmas ? "xmas-nav" : ""} ${scrolled || open ? "shadow-soft" : "shadow-xs"}`}>
+        {xmas && <span className="xmas-nav-glow" aria-hidden="true" />}
+        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-8">
+          <Link to="/" className="relative flex shrink-0 items-center gap-1.5" aria-label="KIDAMI home">
+            {xmas && <SantaHat />}
             <img src="/logo.png" alt="KIDAMI logo" className="h-14 w-auto object-contain" />
+            {xmas && <span className="hidden lg:block"><Holly /></span>}
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
@@ -150,7 +198,13 @@ export function Navbar() {
                 to={l.to}
                 className={({ isActive }) =>
                   `rounded-full px-4 py-2.5 text-[15px] font-extrabold transition-colors ${
-                    isActive ? "bg-brand-navy text-white" : "text-brand-navy/75 hover:bg-brand-sky hover:text-brand-navy"
+                    xmas
+                      ? isActive
+                        ? "bg-[#1d4a32] text-white"
+                        : "text-brand-navy/80 hover:bg-[#fde8ea] hover:text-[#9f1239]"
+                      : isActive
+                        ? "bg-brand-navy text-white"
+                        : "text-brand-navy/75 hover:bg-brand-sky hover:text-brand-navy"
                   }`
                 }
               >
@@ -160,7 +214,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <SearchBox className="hidden w-40 md:flex lg:w-56" />
+            <SearchBox className={`hidden w-40 md:flex lg:w-56 ${xmas ? "border-[#e0b84a] bg-[#fff8ee]" : ""}`} />
             <div className="hidden sm:block">
               <LanguageMenu />
             </div>
@@ -188,10 +242,11 @@ export function Navbar() {
             </button>
           </div>
         </div>
+        {xmas && <NavBaubles />}
       </div>
 
       {open && (
-        <nav className="border-t border-brand-navy/10 bg-white px-4 py-4 md:hidden" aria-label="Mobile navigation">
+        <nav className={`border-t px-4 py-4 md:hidden ${xmas ? "border-[#e8c56b] bg-[#fff6f0]" : "border-brand-navy/10 bg-white"}`} aria-label="Mobile navigation">
           <SearchBox className="mb-3" onDone={() => setOpen(false)} />
           {links.map((l) => (
             <NavLink

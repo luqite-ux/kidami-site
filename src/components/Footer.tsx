@@ -1,14 +1,22 @@
 import { Link, useLang } from "../i18n/core";
 import { Icon } from "./Icon";
 import { AMAZON_STORE, WALMART_STORE } from "../data/products";
+import { christmasCopy, useChristmasSeason } from "../season/christmas";
 
 export function Footer() {
-  const { d } = useLang();
+  const { lang, d } = useLang();
   const f = d.footer;
+  const xmas = useChristmasSeason();
 
   return (
     <footer className="bg-brand-ink text-white">
+      {xmas && <div className="xmas-footer-garland" aria-hidden="true" />}
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        {xmas && (
+          <p className="mb-8 text-center font-display text-sm font-bold tracking-wide text-[#f2c14e]">
+            {christmasCopy(lang).ribbon}
+          </p>
+        )}
         <div className="grid gap-10 md:grid-cols-5">
           <div className="md:col-span-1">
             <div className="flex items-center">

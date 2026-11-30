@@ -502,6 +502,212 @@
 }
 
 /* ============================================================
+   CHRISTMAS SEASON — removed automatically after Dec 25, 2026
+   ============================================================ */
+
+html[data-season="christmas"] body {
+  background-color: #fff6f2;
+  background-image: radial-gradient(circle at 20% 10%, rgba(192, 24, 46, 0.05), transparent 28%),
+    radial-gradient(circle at 80% 0%, rgba(29, 107, 69, 0.05), transparent 26%);
+}
+
+html[data-season="christmas"] main > .bg-brand-sand {
+  padding-top: 8.75rem;
+}
+
+html[data-season="christmas"] .xmas-ribbon {
+  background: linear-gradient(90deg, #0e3b2c 0%, #9f1d32 46%, #0e3b2c 100%);
+}
+
+html[data-season="christmas"] .xmas-nav {
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(90deg, #1d6b45, #e8c56b, #d0122d, #e8c56b, #1d6b45) border-box;
+  border-bottom: 3px solid transparent;
+}
+
+.xmas-nav-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120px 40px at 8% 100%, rgba(208, 18, 45, 0.08), transparent 70%),
+    radial-gradient(120px 40px at 92% 100%, rgba(29, 107, 69, 0.1), transparent 70%);
+}
+
+.xmas-hat {
+  position: absolute;
+  left: 6px;
+  top: -14px;
+  z-index: 2;
+  width: 34px;
+  height: 28px;
+  pointer-events: none;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 2px 1px rgba(22, 36, 76, 0.18));
+}
+
+.xmas-baubles {
+  position: absolute;
+  right: 0;
+  bottom: -18px;
+  left: 0;
+  z-index: 5;
+  height: 22px;
+  pointer-events: none;
+}
+
+.xmas-bauble-cord {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1d6b45, #e8c56b, #d0122d, #e8c56b, #1d6b45);
+}
+
+.xmas-bauble {
+  position: absolute;
+  top: 4px;
+  width: 12px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.12);
+  animation: xmas-twinkle 2.6s ease-in-out infinite;
+}
+
+.xmas-bauble::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 2px;
+  height: 4px;
+  background: #c9a227;
+  transform: translateX(-50%);
+}
+
+.xmas-bauble-red { background: radial-gradient(circle at 35% 30%, #ffb4b4, #d0122d 62%, #7a1020); }
+.xmas-bauble-gold { background: radial-gradient(circle at 35% 30%, #fff6d0, #e8c56b 58%, #a97812); }
+.xmas-bauble-green { background: radial-gradient(circle at 35% 30%, #c8f5d4, #1d6b45 62%, #0d3a26); }
+
+.xmas-bauble-star {
+  width: 0;
+  height: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-right: 6px solid transparent;
+  border-bottom: 9px solid #e8c56b;
+  border-left: 6px solid transparent;
+}
+
+.xmas-bauble-star::before {
+  top: 5px;
+  left: -6px;
+  width: 0;
+  height: 0;
+  background: none;
+  transform: none;
+  border-right: 6px solid transparent;
+  border-top: 9px solid #e8c56b;
+  border-left: 6px solid transparent;
+}
+
+.xmas-footer-garland {
+  position: relative;
+  height: 36px;
+  background:
+    radial-gradient(ellipse 22px 18px at 16px 10px, #217246 68%, transparent 70%) 0 0 / 48px 36px,
+    radial-gradient(ellipse 22px 18px at 40px 12px, #145c38 68%, transparent 70%) 0 0 / 48px 36px,
+    linear-gradient(#e8c56b, #e8c56b) center bottom / 100% 4px no-repeat,
+    #0e1730;
+}
+
+.xmas-footer-garland::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 14px;
+  background:
+    radial-gradient(circle at 12px 6px, #d0122d 5px, transparent 5.5px) 0 0 / 48px 14px,
+    radial-gradient(circle at 32px 7px, #e8c56b 4px, transparent 4.5px) 0 0 / 48px 14px;
+}
+
+html[data-season="christmas"] main h2::before {
+  content: "❄ ";
+  color: #d0122d;
+}
+
+html[data-season="christmas"] article.group {
+  position: relative;
+  box-shadow: 0 8px 30px rgba(208, 18, 45, 0.08);
+}
+
+html[data-season="christmas"] article.group::after {
+  content: "🎁";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 999px;
+  background: #d0122d;
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+  box-shadow: 0 4px 10px rgba(208, 18, 45, 0.25);
+}
+
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -5vh;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(22, 36, 76, 0.25);
+  animation-name: xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.xmas-flake-white { color: #fff; text-shadow: 0 1px 2px rgba(22, 36, 76, 0.28), 0 0 8px rgba(255, 255, 255, 0.9); }
+.xmas-flake-gold { color: #e8c56b; }
+.xmas-flake-red { color: #e23b3b; }
+
+@keyframes xmas-fall {
+  0% { transform: translate3d(0, -8vh, 0); }
+  100% { transform: translate3d(18px, 110vh, 0); }
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.45); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake {
+    display: none;
+  }
+  .xmas-bauble {
+    animation: none;
+  }
+}
+
+/* ============================================================
    SCROLLBAR STYLING
    ============================================================ */
 
