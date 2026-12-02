@@ -1,4 +1,4 @@
-import { ALLOWED_TABLES, type AdminRequest, type AdminResponse, getServiceClient, methodNotAllowed, readJsonBody, requireAuth, type AllowedTable } from "./_shared";
+import { ALLOWED_TABLES, type AdminRequest, type AdminResponse, getServiceClient, methodNotAllowed, readJsonBody, requireAuth, type AllowedTable } from "./_shared.js";
 
 type Body = {
   action?: "list" | "create" | "update" | "remove";

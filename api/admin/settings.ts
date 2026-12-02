@@ -1,4 +1,4 @@
-import { type AdminRequest, type AdminResponse, getServiceClient, methodNotAllowed, readJsonBody, requireAuth } from "./_shared";
+import { type AdminRequest, type AdminResponse, getServiceClient, methodNotAllowed, readJsonBody, requireAuth } from "./_shared.js";
 
 type Body = {
   action?: "list" | "update" | "upsert";

@@ -1,5 +1,5 @@
 import { createHash } from "crypto";
-import { type AdminRequest, type AdminResponse, getServiceClient, methodNotAllowed, readJsonBody, requireAuth } from "./_shared";
+import { type AdminRequest, type AdminResponse, getServiceClient, methodNotAllowed, readJsonBody, requireAuth } from "./_shared.js";
 
 function sha256Hex(text: string): string {
   return createHash("sha256").update(text).digest("hex");

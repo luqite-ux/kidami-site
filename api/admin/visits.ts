@@ -1,4 +1,4 @@
-import { type AdminRequest, type AdminResponse, getServiceClient, methodNotAllowed, requireAuth } from "./_shared";
+import { type AdminRequest, type AdminResponse, getServiceClient, methodNotAllowed, requireAuth } from "./_shared.js";
 
 export default async function handler(req: AdminRequest, res: AdminResponse) {
   if (req.method !== "GET") return methodNotAllowed(res, ["GET"]);
