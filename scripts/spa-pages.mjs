@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { createClient } from "@supabase/supabase-js";
 
 const SITE = "https://kidami-ent.com";
 const AMAZON =
@@ -13,6 +14,82 @@ if (!fs.existsSync(indexPath)) {
   process.exit(1);
 }
 const baseHtml = fs.readFileSync(indexPath, "utf8");
+
+// Same public anon key the client bundle ships with — read-only, scoped by RLS.
+const supabaseUrl =
+  process.env.VITE_SUPABASE_URL || "https://yklxtfilguqyfrxzfgzh.supabase.co";
+const supabaseKey =
+  process.env.VITE_SUPABASE_ANON_KEY ||
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlrbHh0ZmlsZ3VxeWZyeHpmZ3poIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0NjUzMTQsImV4cCI6MjA5MzA0MTMxNH0.KNHmYia2iigQFyH1xzlhsvK1wOwhMcof3_xQGNHPQd8";
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+const CATEGORY_LABEL = { cars: "Die-cast toy cars", games: "Educational board games" };
+
+function priceRange(priceHint) {
+  const nums = (priceHint || "").match(/[\d.]+/g) || [];
+  const low = nums[0] || "0";
+  const high = nums[nums.length - 1] || low;
+  return { low, high };
+}
+
+function toParagraphs(content) {
+  const text = (content || "").trim();
+  if (!text) return [];
+  const blocks = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  return blocks.length > 0 ? blocks : [text];
+}
+
+function isoDate(value) {
+  return (value || new Date().toISOString()).slice(0, 10);
+}
+
+// Pull live content straight from the same tables the admin panel edits and the
+// SPA renders, so the crawler-visible prerendered pages never drift from what's
+// actually on the site.
+const { data: dbProducts, error: productsError } = await supabase
+  .from("kidami_products")
+  .select("*")
+  .eq("is_active", true)
+  .order("sort_order");
+if (productsError || !dbProducts || dbProducts.length === 0) {
+  console.error("Failed to load products from Supabase for prerendering:", productsError?.message);
+  process.exit(1);
+}
+const products = dbProducts.map((p) => {
+  const { low, high } = priceRange(p.price_hint);
+  return {
+    slug: p.slug,
+    name: p.name,
+    tagline: p.tagline,
+    image: p.image_url,
+    age: p.age,
+    category: CATEGORY_LABEL[p.category] || p.category,
+    low,
+    high,
+    rating: p.rating,
+    reviews: p.review_count,
+    education: p.education,
+  };
+});
+
+const { data: dbArticles, error: articlesError } = await supabase
+  .from("kidami_articles")
+  .select("*")
+  .eq("is_published", true)
+  .order("created_at");
+if (articlesError || !dbArticles || dbArticles.length === 0) {
+  console.error("Failed to load articles from Supabase for prerendering:", articlesError?.message);
+  process.exit(1);
+}
+const articles = dbArticles.map((a) => ({
+  slug: a.slug,
+  title: a.title,
+  excerpt: a.excerpt,
+  image: a.image_url,
+  datePublished: isoDate(a.published_at || a.created_at),
+  dateModified: isoDate(a.updated_at),
+  body: toParagraphs(a.content),
+}));
 
 const faqItems = [
   {
@@ -81,138 +158,16 @@ const faqItems = [
   },
 ];
 
-const products = [
-  {
-    slug: "offroad-6x6-set",
-    name: "6x6 Off-Road Pull Back Die Cast Metal Toy Cars (4-Pack)",
-    tagline:
-      "Four rugged 6-wheel pull back cars with opening doors — durable metal trucks built for big backyard adventures.",
-    image: "/images/cars-6x6-set.jpg",
-    age: "3+",
-    category: "Die-cast toy cars",
-    low: "24",
-    high: "32",
-    rating: 4.8,
-    reviews: 326,
-    education:
-      "Oversized 6-wheel trucks invite pushing, pulling and steering — the exact motions that build fine motor control in preschoolers. Comparing wheels, axles and truck beds is a child's first lesson in engineering thinking.",
-  },
-  {
-    slug: "city-heroes-collection",
-    name: "City Heroes Toy Cars for Kids — 9 Realistic Pull Back Vehicles",
-    tagline:
-      "School bus, police cruiser, SWAT truck and more — nine realistic die cast metal toy cars, a whole city in one box.",
-    image: "/images/cars-collection.jpg",
-    age: "3+",
-    category: "Die-cast toy cars",
-    low: "29",
-    high: "39",
-    rating: 4.9,
-    reviews: 512,
-    education:
-      "Role-playing a working city teaches kids how communities function — who keeps us safe, who takes us to school. Sorting, lining up and racing nine different vehicles builds categorization skills and early math intuition.",
-  },
-  {
-    slug: "classic-5-pack",
-    name: "Classic 1:64 Diecast Cars Toy Car Gift Set with Display Box (5-Pack)",
-    tagline:
-      "Five collectible 1:64 diecast cars in a display-worthy window box — the toy car gift set that needs no wrapping.",
-    image: "/images/cars-5pack-box.jpg",
-    age: "3+",
-    category: "Die-cast toy cars",
-    low: "19",
-    high: "25",
-    rating: 4.7,
-    reviews: 189,
-    education:
-      "A first collection teaches care and pride of ownership. Kids learn to line up, compare and tell stories about each model — early classification and narrative skills wrapped in pure fun.",
-  },
-  {
-    slug: "magnetic-ludo",
-    name: "Magnetic Ludo Board Game — Travel Board Game for Kids & Family",
-    tagline:
-      "The classic ludo board game, rebuilt as a magnetic travel board game for planes, trains and restaurant tables.",
-    image: "/images/ludo-kids-play.jpg",
-    age: "6+",
-    category: "Educational board games",
-    low: "12",
-    high: "16",
-    rating: 4.8,
-    reviews: 274,
-    education:
-      "Ludo is a logic gym: kids count spaces, weigh risks and practice winning and losing gracefully. It is probability, patience and family bonding in one small box.",
-  },
-  {
-    slug: "snakes-and-ladders",
-    name: "Snakes and Ladders — Magnetic Travel Board Game for Kids 6+",
-    tagline:
-      "Snakes and ladders with magnetic pieces that stay put — the timeless game of lucky climbs, made travel-proof.",
-    image: "/images/snakes-ladders.jpg",
-    age: "6+",
-    category: "Educational board games",
-    low: "12",
-    high: "16",
-    rating: 4.7,
-    reviews: 156,
-    education:
-      "Numbered squares turn every turn into arithmetic practice. Kids read numbers to 100, count on, and experience the emotional roller-coaster of chance — resilience training disguised as play.",
-  },
-];
-
-const articles = [
-  {
-    slug: "die-cast-cars-fine-motor-stem",
-    title: "How Die Cast Metal Toy Cars Build Fine Motor Skills and STEM Thinking",
-    excerpt:
-      "Pushing, steering and parking tiny cars is more than play — it's precision training for small hands and a first course in physics.",
-    image: "/images/cars-open-doors.jpg",
-    datePublished: "2026-06-01",
-    body: [
-      "Watch a toddler with a die cast car and you'll see a tiny engineer at work. Gripping the body, aiming it at a ramp, steering around obstacles — every motion is a repetition that strengthens the small muscles of the hand and wrist. Occupational therapists call this fine motor practice, and it is the same foundation children later need for holding a pencil, using scissors and buttoning a coat.",
-      "Die cast metal cars add something plastic cars can't: real weight. The heft of a zinc-alloy body gives a child's hand richer sensory feedback, so the brain learns to calibrate grip pressure — squeeze too little and the car slips, too much and steering suffers. That constant, playful calibration is exactly how precise motor control develops.",
-      "Pull-back friction motors turn play into a first physics lesson. Children quickly discover cause and effect: pull further, go faster. They begin predicting distances, comparing which car travels furthest, and adjusting their technique — hypothesis, test, result. Without hearing the words, they are practicing the scientific method.",
-      "Opening doors, hoods and trunks invite a different kind of exploration: understanding how parts relate to wholes. Kids learn that mechanisms have order — a door opens outward, not upward — and they rehearse real-world schemas they see in the family car every day.",
-      "The simplest way to support this learning is to play alongside: build parking lots from blocks, draw roads with tape, sort cars by color or size, and narrate what your child is doing. The toy does the teaching; your attention makes it stick.",
-    ],
-  },
-  {
-    slug: "family-game-night-magnetic-ludo",
-    title: "Best Board Games for Family Night: Why a Magnetic Ludo Board Game Always Wins",
-    excerpt:
-      "Fifteen minutes, four players, zero screens. Here's the research on why simple race games create the strongest family rituals.",
-    image: "/images/ludo-kids-play.jpg",
-    datePublished: "2026-06-15",
-    body: [
-      "Family therapists often point to shared rituals as the glue of strong families — and few rituals are easier to keep than a weekly game night. The best games for it share three traits: rules a six-year-old can explain, a play time under thirty minutes, and enough luck that kids regularly beat the adults.",
-      "Ludo checks every box. The rules fit on an index card, a round lasts fifteen to twenty minutes, and the dice keep every game winnable until the final stretch. That balance of luck and choice matters more than it seems: children stay engaged because victory is always possible, while adults stay engaged because the decisions — which pawn to move, when to play it safe — are genuinely interesting.",
-      "Underneath the laughter, a ludo board game is quiet training. Kids count spaces, weigh risks, practice waiting for their turn, and learn to lose without melting down. Psychologists call this emotional regulation, and research on play-based learning consistently finds that games teach it better than lectures ever could.",
-      "Why magnetic? Because family night doesn't always happen at home. A magnetic travel board game keeps its pieces exactly where they land — on a train tray, a restaurant table, or a blanket at the park. No lost pawns, no interrupted games, no 'we'll finish it later' that never happens.",
-      "Start simple: pick one evening, keep snacks easy, let the kids choose the game, and put every phone in another room. After a few weeks you won't be scheduling family night — your kids will be reminding you.",
-    ],
-  },
-  {
-    slug: "travel-games-screen-free",
-    title: "Travel Board Games for Kids: Screen-Free Fun That Actually Survives the Trip",
-    excerpt:
-      "Magnetic pieces, folding boards and games under 30 minutes — the checklist for travel toys that get played with, not lost.",
-    image: "/images/boardgame-gift.jpg",
-    datePublished: "2026-07-01",
-    body: [
-      "Every parent knows the pattern: you pack a bag of 'travel toys', and by the end of the trip half the pieces are under an airplane seat. The problem usually isn't the child — it's the toy. Travel play has its own rules, and most toys simply weren't designed for it.",
-      "The checklist is short. First, pieces must stay put: magnetic boards and pieces survive turbulence, bumpy back seats and wobbly café tables. Second, the game must fold small enough to disappear into a carry-on or glove box. Third, a round should finish in under thirty minutes, matching the real attention windows of travel — boarding calls, meal carts, and naps.",
-      "Games also beat screens on trips for a subtler reason: they keep kids connected to the people around them. A travel board game turns a delay into a shared memory instead of two hours of silent scrolling. Siblings negotiate, grandparents join in, and the journey itself becomes part of the vacation.",
-      "Our favorites for the road: a magnetic ludo board game for ages 6+, snakes and ladders for quick ten-minute rounds, and a small die cast car or two for imaginative play at rest stops. That kit weighs less than a tablet — and unlike a tablet, it never runs out of battery.",
-      "One practical tip: introduce the game at home before the trip. Kids who already know the rules reach for the game themselves, which is the difference between a toy that gets played with and one that gets packed home untouched.",
-    ],
-  },
-];
-
 function esc(s) {
   return String(s)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function absoluteUrl(src) {
+  return /^https?:\/\//.test(src) ? src : `${SITE}${src}`;
 }
 
 function amazonUrl(slug) {
@@ -250,7 +205,7 @@ function productLd(p) {
     "@type": "Product",
     name: p.name,
     description: p.tagline,
-    image: `${SITE}${p.image}`,
+    image: absoluteUrl(p.image),
     sku: p.slug,
     brand: { "@type": "Brand", name: "KIDAMI" },
     category: p.category,
@@ -288,10 +243,10 @@ function articleLd(a) {
     "@type": "Article",
     headline: a.title,
     description: a.excerpt,
-    image: `${SITE}${a.image}`,
+    image: absoluteUrl(a.image),
     url,
     datePublished: a.datePublished,
-    dateModified: "2026-09-07",
+    dateModified: a.dateModified,
     author: { "@type": "Organization", name: "KIDAMI" },
     publisher: {
       "@type": "Organization",
