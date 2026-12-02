@@ -1,3 +1,10 @@
+-- The "public upload/update/delete" policies below are SUPERSEDED — do not
+-- re-run them. They let anyone on the internet overwrite or delete any file
+-- in the bucket. See supabase/lockdown-admin-write.sql, which drops those
+-- three policies; uploads now go through the signed-URL /api/admin/upload-url
+-- endpoint instead. The public READ policy and bucket creation below are
+-- still correct and safe to keep.
+--
 -- Create a public Storage bucket for KIDAMI product / media uploads (run in Supabase SQL editor once)
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)

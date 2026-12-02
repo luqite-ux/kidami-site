@@ -1,3 +1,9 @@
+-- SUPERSEDED — do not run this file. It opened every KIDAMI table to
+-- public (anon) writes, which let anyone on the internet modify or
+-- delete site content via the Supabase REST API with no login at all.
+-- See supabase/lockdown-admin-write.sql, which reverses these policies
+-- and moves admin writes behind authenticated /api/admin/* endpoints.
+--
 -- Admin writes currently fail because the site uses a custom password,
 -- not Supabase Auth. These policies let the existing /admin panel
 -- save product images and other rows. Run once in the SQL editor.

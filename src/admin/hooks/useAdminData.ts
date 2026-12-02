@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
-import { supabase, TABLES } from "../../lib/supabase";
+import { adminFetch } from "../auth";
 
-// Generic CRUD hook
+// Generic CRUD hook — all writes go through the authenticated /api/admin/table endpoint
+// (service-role key stays server-side; the browser never gets write access to Supabase directly).
 export function useTable<T extends { id: string }>(tableName: string) {
   const [data, setData] = useState<T[]>([]);
   const [loading, setLoading] = useState(false);
@@ -10,63 +11,45 @@ export function useTable<T extends { id: string }>(tableName: string) {
   const fetch = useCallback(async () => {
     setLoading(true);
     setError(null);
-    const { data: res, error: err } = await supabase
-      .from(tableName)
-      .select("*")
-      .order("created_at", { ascending: false });
-    if (err) setError(err.message);
-    else setData(res as T[]);
+    const res = await adminFetch("/api/admin/table", { action: "list", table: tableName });
+    if (!res.ok) setError((res.body as { error?: string })?.error || "加载失败");
+    else setData(((res.body as { data?: T[] }).data ?? []) as T[]);
     setLoading(false);
   }, [tableName]);
 
   const create = useCallback(
     async (item: Omit<T, "id">) => {
-      const { data: res, error: err } = await supabase
-        .from(tableName)
-        .insert(item as Record<string, unknown>)
-        .select()
-        .single();
-      if (err) {
-        setError(err.message);
+      const res = await adminFetch("/api/admin/table", { action: "create", table: tableName, item });
+      if (!res.ok) {
+        setError((res.body as { error?: string })?.error || "保存失败");
         return null;
       }
-      setData((prev) => [res as T, ...prev]);
-      return res as T;
+      const created = (res.body as { data: T }).data;
+      setData((prev) => [created, ...prev]);
+      return created;
     },
     [tableName]
   );
 
   const update = useCallback(
     async (id: string, updates: Partial<T>) => {
-      const rest = { ...(updates as Record<string, unknown>) };
-      delete rest.id;
-      delete rest.created_at;
-      delete rest.updated_at;
-      const { data: res, error: err } = await supabase
-        .from(tableName)
-        .update(rest)
-        .eq("id", id)
-        .select()
-        .single();
-      if (err) {
-        setError(err.message);
+      const res = await adminFetch("/api/admin/table", { action: "update", table: tableName, id, item: updates });
+      if (!res.ok) {
+        setError((res.body as { error?: string })?.error || "保存未生效：数据库拒绝了这次更新（权限策略）。");
         return null;
       }
-      if (!res) {
-        setError("保存未生效：数据库拒绝了这次更新（权限策略）。");
-        return null;
-      }
-      setData((prev) => prev.map((d) => (d.id === id ? (res as T) : d)));
-      return res as T;
+      const updated = (res.body as { data: T }).data;
+      setData((prev) => prev.map((d) => (d.id === id ? updated : d)));
+      return updated;
     },
     [tableName]
   );
 
   const remove = useCallback(
     async (id: string) => {
-      const { error: err } = await supabase.from(tableName).delete().eq("id", id);
-      if (err) {
-        setError(err.message);
+      const res = await adminFetch("/api/admin/table", { action: "remove", table: tableName, id });
+      if (!res.ok) {
+        setError((res.body as { error?: string })?.error || "删除失败");
         return false;
       }
       setData((prev) => prev.filter((d) => d.id !== id));
@@ -106,7 +89,7 @@ export interface Product {
 }
 
 export function useProducts() {
-  return useTable<Product>(TABLES.products);
+  return useTable<Product>("kidami_products");
 }
 
 // Article types
@@ -123,7 +106,7 @@ export interface Article {
 }
 
 export function useArticles() {
-  return useTable<Article>(TABLES.articles);
+  return useTable<Article>("kidami_articles");
 }
 
 // Review types
@@ -138,7 +121,7 @@ export interface Review {
 }
 
 export function useReviews() {
-  return useTable<Review>(TABLES.reviews);
+  return useTable<Review>("kidami_reviews");
 }
 
 // SEO types
@@ -161,7 +144,7 @@ export interface SeoSetting {
 }
 
 export function useSeoSettings() {
-  return useTable<SeoSetting>(TABLES.seoSettings);
+  return useTable<SeoSetting>("kidami_seo_settings");
 }
 
 // GEO types
@@ -178,36 +161,30 @@ export function useGeoSettings() {
 
   const fetch = useCallback(async () => {
     setLoading(true);
-    const { data: res } = await supabase.from(TABLES.geoSettings).select("*");
-    if (res) setData(res as GeoSetting[]);
+    const res = await adminFetch("/api/admin/geo", { action: "list" });
+    if (res.ok) setData(((res.body as { data?: GeoSetting[] }).data ?? []) as GeoSetting[]);
     setLoading(false);
   }, []);
 
   const create = useCallback(async (item: Omit<GeoSetting, "id">) => {
-    const { data: res, error } = await supabase
-      .from(TABLES.geoSettings)
-      .insert(item as Record<string, unknown>)
-      .select()
-      .single();
-    if (!error && res) {
-      setData((prev) => [res as GeoSetting, ...prev]);
+    const res = await adminFetch("/api/admin/geo", { action: "create", ...item });
+    if (res.ok) {
+      const created = (res.body as { data: GeoSetting }).data;
+      setData((prev) => [created, ...prev]);
     }
-    return !error;
+    return res.ok;
   }, []);
 
   const update = useCallback(async (key: string, value: Record<string, unknown>) => {
-    const { error } = await supabase
-      .from(TABLES.geoSettings)
-      .update({ value })
-      .eq("key", key);
-    if (!error) await fetch();
-    return !error;
+    const res = await adminFetch("/api/admin/geo", { action: "update", key, value });
+    if (res.ok) await fetch();
+    return res.ok;
   }, [fetch]);
 
   const remove = useCallback(async (key: string) => {
-    const { error } = await supabase.from(TABLES.geoSettings).delete().eq("key", key);
-    if (!error) setData((prev) => prev.filter((d) => d.key !== key));
-    return !error;
+    const res = await adminFetch("/api/admin/geo", { action: "remove", key });
+    if (res.ok) setData((prev) => prev.filter((d) => d.key !== key));
+    return res.ok;
   }, []);
 
   useEffect(() => { fetch(); }, [fetch]);
@@ -219,34 +196,21 @@ export function useSiteSettings() {
   const [data, setData] = useState<Record<string, string>>({});
 
   const fetch = useCallback(async () => {
-    const { data: res } = await supabase.from(TABLES.siteSettings).select("key, value");
-    if (res) {
-      const map: Record<string, string> = {};
-      res.forEach((s: { key: string; value: string }) => (map[s.key] = s.value));
-      setData(map);
-    }
+    const res = await adminFetch("/api/admin/settings", { action: "list" });
+    if (res.ok) setData((res.body as { data?: Record<string, string> }).data ?? {});
   }, []);
 
   const update = useCallback(async (key: string, value: string) => {
-    const { error } = await supabase.from(TABLES.siteSettings).update({ value }).eq("key", key);
-    if (!error) setData((prev) => ({ ...prev, [key]: value }));
-    return !error;
+    const res = await adminFetch("/api/admin/settings", { action: "update", key, value });
+    if (res.ok) setData((prev) => ({ ...prev, [key]: value }));
+    return res.ok;
   }, []);
 
   const upsert = useCallback(async (key: string, value: string) => {
-    const { data: existing } = await supabase.from(TABLES.siteSettings).select("key").eq("key", key).maybeSingle();
-    if (existing) {
-      const ok = await update(key, value);
-      return ok;
-    }
-    const { error } = await supabase.from(TABLES.siteSettings).insert({
-      key,
-      value,
-      description: "Admin password hash",
-    });
-    if (!error) setData((prev) => ({ ...prev, [key]: value }));
-    return !error;
-  }, [update]);
+    const res = await adminFetch("/api/admin/settings", { action: "upsert", key, value });
+    if (res.ok) setData((prev) => ({ ...prev, [key]: value }));
+    return res.ok;
+  }, []);
 
   useEffect(() => { fetch(); }, [fetch]);
   return { data, fetch, update, upsert };
@@ -272,15 +236,9 @@ export function useVisits(days = 30) {
   const fetchVisits = useCallback(async () => {
     setLoading(true);
     setError(null);
-    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
-    const { data, error: err } = await supabase
-      .from(TABLES.visits)
-      .select("*")
-      .gte("created_at", since)
-      .order("created_at", { ascending: false })
-      .limit(5000);
-    if (err) setError(err.message);
-    else setRows((data as VisitRow[]) ?? []);
+    const res = await adminFetch(`/api/admin/visits?days=${days}`, undefined, "GET");
+    if (!res.ok) setError((res.body as { error?: string })?.error || "加载失败");
+    else setRows(((res.body as { data?: VisitRow[] }).data ?? []) as VisitRow[]);
     setLoading(false);
   }, [days]);
 

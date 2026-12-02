@@ -13,17 +13,8 @@ import {
   type GeoSetting,
 } from "./hooks/useAdminData";
 import { langCodes, langNames } from "../i18n/core";
-import { supabase, TABLES } from "../lib/supabase";
 import { uploadPublicImage } from "../lib/uploadImage";
-import {
-  isAdminSession,
-  passwordMatches,
-  setAdminSession,
-  setLocalPasswordHash,
-  getLocalPasswordHash,
-  SETTINGS_KEY,
-  sha256,
-} from "./auth";
+import { adminLogin, adminLogout, changeAdminPassword, isAdminSession } from "./auth";
 
 type Tab = "products" | "articles" | "reviews" | "seo" | "geo" | "stats" | "settings" | "password";
 
@@ -47,23 +38,16 @@ export default function AdminApp() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    const { data: res } = await supabase
-      .from(TABLES.siteSettings)
-      .select("value")
-      .eq("key", SETTINGS_KEY)
-      .maybeSingle();
-    const storedHash = res?.value || getLocalPasswordHash();
-    if (await passwordMatches(password, storedHash)) {
-      if (storedHash) setLocalPasswordHash(storedHash);
-      setAdminSession(true);
+    const result = await adminLogin(password);
+    if (result.ok) {
       setIsLoggedIn(true);
     } else {
-      setError("密码错误，请重试");
+      setError(result.error || "密码错误，请重试");
     }
   };
 
   const handleLogout = () => {
-    setAdminSession(false);
+    adminLogout();
     setIsLoggedIn(false);
     setPassword("");
   };
@@ -1013,7 +997,7 @@ function StatsPanel() {
 // ======== 站点设置 ========
 function SettingsPanel() {
   const { data, update } = useSiteSettings();
-  const visible = Object.entries(data).filter(([key]) => key !== SETTINGS_KEY);
+  const visible = Object.entries(data);
 
   return (
     <div className="space-y-4">
@@ -1032,7 +1016,6 @@ function SettingsPanel() {
 }
 
 function PasswordPanel() {
-  const { data, upsert } = useSiteSettings();
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -1052,21 +1035,18 @@ function PasswordPanel() {
       setMessage("两次输入的新密码不一致");
       return;
     }
-    const storedHash = data[SETTINGS_KEY] || getLocalPasswordHash();
-    if (!(await passwordMatches(current, storedHash))) {
-      setMessage("当前密码不正确");
+    setSaving(true);
+    const result = await changeAdminPassword(current, next);
+    setSaving(false);
+    if (!result.ok) {
+      setMessage(result.error || "当前密码不正确");
       return;
     }
-    setSaving(true);
-    const hash = await sha256(next);
-    setLocalPasswordHash(hash);
-    const synced = await upsert(SETTINGS_KEY, hash);
-    setSaving(false);
     setOk(true);
     setCurrent("");
     setNext("");
     setConfirm("");
-    setMessage(synced ? "管理员密码已更新，下次登录请使用新密码。" : "密码已在本浏览器更新。若数据库同步失败，其他设备仍可能使用旧密码。");
+    setMessage("管理员密码已更新，下次登录请使用新密码。");
   };
 
   return (

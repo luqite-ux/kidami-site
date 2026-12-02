@@ -1,17 +1,19 @@
+import { adminFetch } from "../admin/auth";
+
 /** Upload a product/article image to Supabase Storage and return its public URL. */
 export async function uploadPublicImage(
   file: File,
   folder = "products"
 ): Promise<{ url: string | null; error: string | null }> {
-  const { supabase } = await import("./supabase");
-  const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-  const safeExt = ["jpg", "jpeg", "png", "webp", "gif"].includes(ext) ? ext : "jpg";
-  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${safeExt}`;
+  const signed = await adminFetch("/api/admin/upload-url", { folder, filename: file.name });
+  if (!signed.ok) {
+    return { url: null, error: (signed.body as { error?: string })?.error || "无法获取上传地址" };
+  }
+  const { path, token } = signed.body as { path: string; token: string };
 
-  const { error } = await supabase.storage.from("kidami-assets").upload(path, file, {
-    cacheControl: "3600",
-    upsert: false,
-    contentType: file.type || `image/${safeExt}`,
+  const { supabase } = await import("./supabase");
+  const { error } = await supabase.storage.from("kidami-assets").uploadToSignedUrl(path, token, file, {
+    contentType: file.type || undefined,
   });
 
   if (error) {

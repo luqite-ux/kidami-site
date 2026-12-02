@@ -19,9 +19,3 @@ export const TABLES = {
   siteSettings: "kidami_site_settings",
   visits: "kidami_visits",
 } as const;
-
-// Admin client with service role (for server-side operations)
-const serviceKey = import.meta.env.VITE_SUPABASE_SERVICE_KEY || "";
-export const supabaseAdmin = serviceKey
-  ? createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } })
-  : supabase;
