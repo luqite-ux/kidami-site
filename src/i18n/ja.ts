@@ -97,7 +97,7 @@ export const ja: Dict = {
     audiences: {
       eyebrow: "贈る相手で選ぶ",
       title: "ぴったりのギフトを、もっと早く",
-      sub: "KIDAMI全コレクションへの4つの厳選された入口 — すべての商品がワンクリック先に。",
+      sub: "KIDAMI全コレクションへの厳選された入口 — すべての商品がワンクリック先に。",
       cards: [
         {
           name: "パパ・ママへ",

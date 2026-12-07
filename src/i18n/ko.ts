@@ -92,7 +92,7 @@ export const ko: Dict = {
     audiences: {
       eyebrow: "누구를 위한 선물인지로 쇼핑하기",
       title: "딱 맞는 선물을 더 빠르게",
-      sub: "KIDAMI 전체 컬렉션으로 이어지는 네 개의 큐레이션 입구 — 모든 제품이 클릭 한 번 거리에 있습니다.",
+      sub: "KIDAMI 전체 컬렉션으로 이어지는 큐레이션 입구 — 모든 제품이 클릭 한 번 거리에 있습니다.",
       cards: [
         {
           name: "부모를 위해",

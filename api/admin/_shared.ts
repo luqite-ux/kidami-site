@@ -10,6 +10,7 @@ export const ALLOWED_TABLES = [
   "kidami_reviews",
   "kidami_translations",
   "kidami_seo_settings",
+  "kidami_gift_picks",
 ] as const;
 export type AllowedTable = (typeof ALLOWED_TABLES)[number];
 

@@ -100,7 +100,7 @@ export const es: Dict = {
     audiences: {
       eyebrow: "Compra según para quién es",
       title: "Encuentra el regalo ideal, más rápido",
-      sub: "Cuatro entradas seleccionadas a toda la colección KIDAMI — cada producto a un clic de distancia.",
+      sub: "Entradas seleccionadas a toda la colección KIDAMI — cada producto a un clic de distancia.",
       cards: [
         {
           name: "Para Padres",

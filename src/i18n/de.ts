@@ -92,7 +92,7 @@ export const de: Dict = {
     audiences: {
       eyebrow: "Shoppe nach dem Beschenkten",
       title: "Finde das richtige Geschenk, schneller",
-      sub: "Vier kuratierte Eingänge zur gesamten KIDAMI-Kollektion — jedes Produkt bleibt nur einen Klick entfernt.",
+      sub: "Kuratierte Eingänge zur gesamten KIDAMI-Kollektion — jedes Produkt bleibt nur einen Klick entfernt.",
       cards: [
         {
           name: "Für Eltern",

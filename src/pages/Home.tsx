@@ -5,7 +5,7 @@ import { StoreButtons } from "../components/StoreButtons";
 import { Icon, Stars } from "../components/Icon";
 import { useSeo } from "../lib/seo";
 import { useReveal } from "../lib/reveal";
-import { useProducts } from "../hooks/useSupabaseData";
+import { useGiftPicks, useProducts } from "../hooks/useSupabaseData";
 import { christmasCopy, useChristmasSeason } from "../season/christmas";
 
 const beliefIcons = ["shield", "metal", "award"];
@@ -22,6 +22,7 @@ export function Home() {
   const xmas = useChristmasSeason();
   const xmasCopy = christmasCopy(lang);
   const { products: liveProducts } = useProducts();
+  const giftPicks = useGiftPicks();
 
   useSeo({
     title:
@@ -372,6 +373,39 @@ export function Home() {
               </a>
             );
           })}
+          {giftPicks.map((pick) => (
+            <a
+              key={pick.id}
+              href={pick.link_url}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="group overflow-hidden rounded-3xl bg-white shadow-soft transition-all hover:-translate-y-1.5 hover:shadow-lift"
+            >
+              <div className="overflow-hidden">
+                <img
+                  src={pick.image_url}
+                  alt={pick.title}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="font-display text-xl font-extrabold text-brand-navy">{pick.title}</h3>
+                <ul className="mt-3 space-y-1.5">
+                  {pick.points.filter(Boolean).map((pt) => (
+                    <li key={pt} className="flex items-center gap-2 text-sm font-bold text-brand-navy/65">
+                      <Icon name="check" className="h-3.5 w-3.5 shrink-0 text-brand-green" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-blue">
+                  {pick.cta}
+                  <Icon name="arrow" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </a>
+          ))}
         </div>
       </section>
 

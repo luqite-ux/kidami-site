@@ -100,7 +100,7 @@ export const en = {
     audiences: {
       eyebrow: "Shop by who it's for",
       title: "Find the right gift, faster",
-      sub: "Four curated entrances into the full KIDAMI collection — every product stays one click away.",
+      sub: "Curated entrances into the full KIDAMI collection — every product stays one click away.",
       cards: [
         {
           name: "For Parents",

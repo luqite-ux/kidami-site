@@ -1,7 +1,7 @@
 import { type AdminRequest, type AdminResponse, getServiceClient, methodNotAllowed, readJsonBody, requireAuth } from "./_shared.js";
 
 const ALLOWED_EXT = ["jpg", "jpeg", "png", "webp", "gif"];
-const ALLOWED_FOLDERS = ["products", "articles"];
+const ALLOWED_FOLDERS = ["products", "articles", "gifts"];
 
 export default async function handler(req: AdminRequest, res: AdminResponse) {
   if (req.method !== "POST") return methodNotAllowed(res, ["POST"]);

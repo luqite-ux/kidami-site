@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   useProducts,
+  useGiftPicksAdmin,
   useArticles,
   useReviews,
   useSeoSettings,
@@ -8,6 +9,7 @@ import {
   useSiteSettings,
   useVisits,
   type Product,
+  type GiftPick,
   type Article,
   type SeoSetting,
   type GeoSetting,
@@ -16,10 +18,11 @@ import { langCodes, langNames } from "../i18n/core";
 import { uploadPublicImage } from "../lib/uploadImage";
 import { adminLogin, adminLogout, changeAdminPassword, isAdminSession } from "./auth";
 
-type Tab = "products" | "articles" | "reviews" | "seo" | "geo" | "stats" | "settings" | "password";
+type Tab = "products" | "gifts" | "articles" | "reviews" | "seo" | "geo" | "stats" | "settings" | "password";
 
 const tabs: { key: Tab; label: string; icon: string }[] = [
   { key: "products", label: "产品管理", icon: "🚗" },
+  { key: "gifts", label: "礼物入口", icon: "🎁" },
   { key: "articles", label: "文章管理", icon: "📝" },
   { key: "reviews", label: "评论审核", icon: "⭐" },
   { key: "seo", label: "SEO 设置", icon: "🔍" },
@@ -113,6 +116,7 @@ export default function AdminApp() {
             {tabs.find((t) => t.key === activeTab)?.label}
           </h1>
           {activeTab === "products" && <ProductsPanel />}
+          {activeTab === "gifts" && <GiftPicksPanel />}
           {activeTab === "articles" && <ArticlesPanel />}
           {activeTab === "reviews" && <ReviewsPanel />}
           {activeTab === "seo" && <SeoPanel />}
@@ -122,6 +126,136 @@ export default function AdminApp() {
           {activeTab === "password" && <PasswordPanel />}
         </div>
       </main>
+    </div>
+  );
+}
+
+const emptyGift = (): Partial<GiftPick> => ({
+  title: "",
+  points: ["", "", ""],
+  cta: "Shop this gift",
+  link_url: "https://www.amazon.com/stores/KIDAMI/page/546B9750-2336-4B85-8F2F-2C57C2997542",
+  image_url: "/images/scene-family-table.jpg",
+  is_active: true,
+  sort_order: 0,
+});
+
+function GiftPicksPanel() {
+  const { data, loading, error, create, update, remove } = useGiftPicksAdmin();
+  const [editing, setEditing] = useState<Partial<GiftPick> | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadMsg, setUploadMsg] = useState("");
+  const [saveMsg, setSaveMsg] = useState("");
+  const picks = [...data].sort((a, b) => a.sort_order - b.sort_order);
+
+  const handleSave = async () => {
+    if (!editing?.title || !editing.image_url || !editing.link_url) {
+      setSaveMsg("请填写标题、图片和链接");
+      return;
+    }
+    setSaveMsg("");
+    const points = (editing.points ?? []).map((p) => p.trim()).filter(Boolean);
+    const payload = {
+      title: editing.title.trim(),
+      points,
+      cta: (editing.cta || "Shop this gift").trim(),
+      link_url: editing.link_url.trim(),
+      image_url: editing.image_url.trim(),
+      is_active: editing.is_active !== false,
+      sort_order: Number(editing.sort_order) || 0,
+    };
+    const result = editing.id
+      ? await update(editing.id, payload)
+      : await create(payload);
+    if (!result) {
+      setSaveMsg("保存失败。请确认已经登录，并且数据库里已有礼物入口表。");
+      return;
+    }
+    setEditing(null);
+  };
+
+  const handleImageUpload = async (file: File | undefined) => {
+    if (!file || !editing) return;
+    setUploading(true);
+    setUploadMsg("");
+    const { url, error: upErr } = await uploadPublicImage(file, "gifts");
+    setUploading(false);
+    if (upErr || !url) {
+      setUploadMsg(upErr || "上传失败");
+      return;
+    }
+    setEditing((prev) => (prev ? { ...prev, image_url: url } : prev));
+    setUploadMsg("上传成功，请再点保存");
+  };
+
+  if (loading) return <p className="text-brand-navy/50">加载中...</p>;
+
+  return (
+    <div className="space-y-6">
+      <p className="text-sm text-brand-navy/60">首页「Find the right gift, faster」原有四张卡片后面的新增入口。改标题、卖点、图片和链接后，前台会马上用这里的内容。</p>
+      {error && <p className="text-sm font-bold text-red-600">{error}</p>}
+      <button
+        onClick={() => setEditing(emptyGift())}
+        className="rounded-full bg-brand-orange px-6 py-2.5 font-bold text-white shadow-soft"
+      >
+        + 新建入口
+      </button>
+      {editing && (
+        <div className="space-y-4 rounded-3xl bg-white p-6 shadow-soft">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <input placeholder="标题，例如 For Siblings" value={editing.title || ""} onChange={(e) => setEditing({ ...editing, title: e.target.value })}
+              className="rounded-2xl border border-brand-navy/10 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none" />
+            <input placeholder="按钮文字" value={editing.cta || ""} onChange={(e) => setEditing({ ...editing, cta: e.target.value })}
+              className="rounded-2xl border border-brand-navy/10 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none" />
+            <input placeholder="点击后打开的链接" value={editing.link_url || ""} onChange={(e) => setEditing({ ...editing, link_url: e.target.value })}
+              className="rounded-2xl border border-brand-navy/10 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none sm:col-span-2" />
+            <input type="number" placeholder="排序，数字越小越靠前" value={editing.sort_order ?? 0} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })}
+              className="rounded-2xl border border-brand-navy/10 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none" />
+            <label className="flex items-center gap-2 text-sm font-bold text-brand-navy">
+              <input type="checkbox" checked={editing.is_active !== false} onChange={(e) => setEditing({ ...editing, is_active: e.target.checked })} />
+              在首页显示
+            </label>
+          </div>
+          {[0, 1, 2].map((i) => (
+            <input key={i} placeholder={`卖点 ${i + 1}`} value={editing.points?.[i] || ""} onChange={(e) => {
+              const points = [...(editing.points ?? ["", "", ""])];
+              points[i] = e.target.value;
+              setEditing({ ...editing, points });
+            }} className="w-full rounded-2xl border border-brand-navy/10 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none" />
+          ))}
+          <div className="rounded-2xl border border-dashed border-brand-navy/20 bg-brand-cream/60 p-4">
+            <p className="text-sm font-bold text-brand-navy">图片</p>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <label className="cursor-pointer rounded-full bg-brand-blue px-5 py-2.5 text-sm font-bold text-white">
+                {uploading ? "上传中…" : "选择本地图片"}
+                <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" disabled={uploading} onChange={(e) => handleImageUpload(e.target.files?.[0])} />
+              </label>
+              <input placeholder="或粘贴图片地址" value={editing.image_url || ""} onChange={(e) => setEditing({ ...editing, image_url: e.target.value })}
+                className="min-w-[240px] flex-1 rounded-2xl border border-brand-navy/10 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none" />
+              {editing.image_url && <img src={editing.image_url} alt="" className="h-16 w-24 rounded-xl object-cover" />}
+              {uploadMsg && <span className="text-xs font-bold text-brand-navy/60">{uploadMsg}</span>}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button onClick={handleSave} className="rounded-full bg-brand-navy px-6 py-2.5 font-bold text-white">保存</button>
+            <button onClick={() => setEditing(null)} className="rounded-full border border-brand-navy/20 px-6 py-2.5 font-bold text-brand-navy">取消</button>
+            {saveMsg && <span className="text-sm font-bold text-red-600">{saveMsg}</span>}
+          </div>
+        </div>
+      )}
+      <div className="grid gap-4">
+        {picks.map((p) => (
+          <div key={p.id} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-soft">
+            <img src={p.image_url} alt="" className="h-16 w-24 rounded-xl object-cover" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-bold text-brand-navy">{p.title}</p>
+              <p className="truncate text-xs text-brand-navy/50">{p.points.join(" · ")} · 排序 {p.sort_order}{p.is_active ? "" : " · 已隐藏"}</p>
+            </div>
+            <button onClick={() => setEditing({ ...p, points: [...p.points, "", "", ""].slice(0, 3) })} className="rounded-full border border-brand-navy/15 px-4 py-2 text-sm font-bold text-brand-navy">编辑</button>
+            <button onClick={() => remove(p.id)} className="rounded-full px-4 py-2 text-sm font-bold text-red-500">删除</button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

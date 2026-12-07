@@ -18,4 +18,5 @@ export const TABLES = {
   geoSettings: "kidami_geo_settings",
   siteSettings: "kidami_site_settings",
   visits: "kidami_visits",
+  giftPicks: "kidami_gift_picks",
 } as const;

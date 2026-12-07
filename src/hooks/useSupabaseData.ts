@@ -201,3 +201,72 @@ export function useGeoSettings() {
 
   return geo;
 }
+
+export interface GiftPick {
+  id: string;
+  title: string;
+  points: string[];
+  cta: string;
+  link_url: string;
+  image_url: string;
+  sort_order: number;
+}
+
+const AMAZON_GIFT =
+  "https://www.amazon.com/stores/KIDAMI/page/546B9750-2336-4B85-8F2F-2C57C2997542";
+
+export const fallbackGiftPicks: GiftPick[] = [
+  {
+    id: "siblings",
+    title: "For Siblings",
+    points: ["Share the track", "Built for two", "Gift-ready box"],
+    cta: "Shop this gift",
+    link_url: AMAZON_GIFT,
+    image_url: "/images/scene-family-table.jpg",
+    sort_order: 1,
+  },
+  {
+    id: "travel",
+    title: "For Travel Days",
+    points: ["Folds flat", "Magnetic pieces", "No batteries"],
+    cta: "Shop this gift",
+    link_url: AMAZON_GIFT,
+    image_url: "/images/carousel-kids-games.jpg",
+    sort_order: 2,
+  },
+  {
+    id: "first-cars",
+    title: "For First Cars",
+    points: ["Ages 3+", "Pull-back play", "Opening doors"],
+    cta: "Shop this gift",
+    link_url: AMAZON_GIFT,
+    image_url: "/images/carousel-kids-table.jpg",
+    sort_order: 3,
+  },
+  {
+    id: "stocking",
+    title: "Stocking Stuffers",
+    points: ["Small enough to wrap", "Collector colors", "Ready to give"],
+    cta: "Shop this gift",
+    link_url: AMAZON_GIFT,
+    image_url: "/images/carousel-mom-daughters.png",
+    sort_order: 4,
+  },
+];
+
+export function useGiftPicks() {
+  const [picks, setPicks] = useState<GiftPick[]>(fallbackGiftPicks);
+
+  useEffect(() => {
+    supabase
+      .from(TABLES.giftPicks)
+      .select("id,title,points,cta,link_url,image_url,sort_order")
+      .eq("is_active", true)
+      .order("sort_order")
+      .then(({ data, error }) => {
+        if (!error && data && data.length > 0) setPicks(data as GiftPick[]);
+      });
+  }, []);
+
+  return picks;
+}

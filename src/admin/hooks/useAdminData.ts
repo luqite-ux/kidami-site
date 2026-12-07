@@ -92,6 +92,21 @@ export function useProducts() {
   return useTable<Product>("kidami_products");
 }
 
+export interface GiftPick {
+  id: string;
+  title: string;
+  points: string[];
+  cta: string;
+  link_url: string;
+  image_url: string;
+  is_active: boolean;
+  sort_order: number;
+}
+
+export function useGiftPicksAdmin() {
+  return useTable<GiftPick>("kidami_gift_picks");
+}
+
 // Article types
 export interface Article {
   id: string;
