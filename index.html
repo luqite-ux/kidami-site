@@ -61,6 +61,29 @@
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/logo.png" />
 
+    <!-- Hide the crawler text so visitors never see a wall of unstyled copy before the app paints. -->
+    <style>
+      html, body { margin: 0; background: #fff7e8; }
+      #boot {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #boot img { width: 168px; height: auto; }
+      #seo {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -108,7 +131,12 @@
     </script>
   </head>
   <body>
-    <div id="root"><!--spa-root-->
+    <div id="root">
+      <div id="boot">
+        <img src="/logo.png" alt="KIDAMI" width="168" height="64" />
+      </div>
+    </div>
+    <div id="seo" inert><!--spa-root-->
       <header>
         <nav>
           <a href="/">Home</a>
@@ -144,12 +172,8 @@
     <!--/spa-root--></div>
     <script type="module" src="/src/main.tsx"></script>
     <noscript>
-      <p>JavaScript is optional. Use the links in the page above, or visit
-        <a href="/about">About Us / Our Story</a>,
-        <a href="/faq">FAQ</a>,
-        <a href="/privacy">Privacy Policy</a>,
-        and
-        <a href="/terms">Terms of Service</a>.
+      <p style="margin: 0; padding: 24px; text-align: center; font-family: sans-serif; color: #16244c;">
+        This browser did not finish loading the page. Open kidami-ent.com in Chrome or Edge.
       </p>
     </noscript>
   </body>
