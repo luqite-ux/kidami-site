@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router-dom";
-import { products, skills, comingSoon as baseComingSoon, type Skill } from "../data/products";
+import { skills, comingSoon as baseComingSoon, type Skill } from "../data/products";
+import { useProducts } from "../hooks/useSupabaseData";
 import { ProductCard } from "../components/ProductCard";
 import { Icon } from "../components/Icon";
 import { Link, useLang, withLang } from "../i18n/core";
@@ -44,6 +45,7 @@ export function Explore() {
   });
   useReveal();
 
+  const { products } = useProducts();
   const visible = active ? skills.filter((s) => s.key === active) : skills;
 
   return (
@@ -86,7 +88,7 @@ export function Explore() {
         {/* skill sections */}
         {visible.map((s) => {
           const sd = d.skills[s.key as keyof typeof d.skills];
-          const list = products.filter((p) => p.skills.includes(s.key));
+          const list = products.filter((p) => (p.skills || []).includes(s.key));
           return (
             <section key={s.key} className="mt-16">
               <div className="reveal flex flex-wrap items-end justify-between gap-4">

@@ -126,7 +126,7 @@ function SearchBox({ className = "", onDone }: { className?: string; onDone?: ()
 
   return (
     <form onSubmit={submit} role="search" className={`flex items-center overflow-hidden rounded-full border border-brand-navy/12 bg-brand-sand focus-within:border-brand-blue ${className}`}>
-      <Icon name="search" className="ml-3.5 h-4 w-4 shrink-0 text-brand-navy/40" />
+      <Icon name="search" className="ms-3.5 h-4 w-4 shrink-0 text-brand-navy/40" />
       <input
         type="search"
         value={q}

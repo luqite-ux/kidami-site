@@ -47,9 +47,6 @@ export function About() {
             <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight text-brand-navy sm:text-5xl lg:text-6xl text-balance">
               {lang === "en" ? "About Us / Our Story" : a.title}
             </h1>
-            {lang === "en" && (
-              <p className="mt-3 text-sm font-bold uppercase tracking-wider text-brand-navy/45">关于我们 · {a.title}</p>
-            )}
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-navy/70">{a.text}</p>
           </div>
           <div className="overflow-hidden rounded-[2.5rem] shadow-lift">

@@ -5,7 +5,7 @@ import { StoreButtons } from "../components/StoreButtons";
 import { Icon, Stars } from "../components/Icon";
 import { useSeo } from "../lib/seo";
 import { useReveal } from "../lib/reveal";
-import { useGiftPicks, useProducts } from "../hooks/useSupabaseData";
+import { useProducts } from "../hooks/useSupabaseData";
 import { christmasCopy, useChristmasSeason } from "../season/christmas";
 
 const beliefIcons = ["shield", "metal", "award"];
@@ -22,7 +22,6 @@ export function Home() {
   const xmas = useChristmasSeason();
   const xmasCopy = christmasCopy(lang);
   const { products: liveProducts } = useProducts();
-  const giftPicks = useGiftPicks();
 
   useSeo({
     title:
@@ -138,7 +137,7 @@ export function Home() {
   useReveal();
 
   const catalog = liveProducts.length > 0 ? liveProducts : staticProducts;
-  const hot = catalog.slice(0, 4);
+  const hot = catalog.slice(0, 8);
   const reviewPhotos = [
     "/images/reviews/city-heroes.jpg",
     "/images/reviews/diecast-cars.jpg",
@@ -167,10 +166,10 @@ export function Home() {
             />
             <div className="absolute inset-x-0 top-[30%] z-10 flex justify-center px-4 sm:top-[16%] lg:top-[15%]">
               <div className="w-full max-w-3xl text-center">
-                <h1 className="mx-auto max-w-[14em] font-display text-[1.45rem] font-extrabold leading-[1.15] tracking-tight text-brand-navy text-balance [text-shadow:0_1px_0_rgba(255,248,240,0.8)] sm:text-5xl lg:text-[3.15rem]">
+                <h1 className="mx-auto max-w-[14em] font-display text-[1.85rem] font-extrabold leading-[1.12] tracking-tight text-brand-navy text-balance [text-shadow:0_1px_0_rgba(255,248,240,0.8)] sm:text-6xl lg:text-[3.85rem]">
                   {h.hero.line1}
                 </h1>
-                <p className="mx-auto mt-3 max-w-xl font-display text-base font-bold text-brand-navy sm:mt-4 sm:text-2xl">
+                <p className="mx-auto mt-3 max-w-xl font-display text-lg font-bold text-brand-navy sm:mt-4 sm:text-3xl">
                   {h.hero.line2}
                 </p>
                 <StoreButtons content="home-hero" size="lg" className="mx-auto mt-6 w-full max-w-md sm:mt-8" />
@@ -182,13 +181,13 @@ export function Home() {
         <section className="bg-brand-navy pt-28 lg:pt-[104px]">
           <div className="mx-auto grid max-w-7xl items-stretch lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)]">
             <div className="flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-              <h1 className="font-display text-[1.85rem] font-extrabold leading-snug tracking-tight text-white text-balance sm:text-4xl lg:text-[2.75rem]">
+              <h1 className="font-display text-[2.2rem] font-extrabold leading-snug tracking-tight text-white text-balance sm:text-5xl lg:text-[3.4rem]">
                 {h.hero.line1}
               </h1>
-              <p className="mt-4 font-display text-xl font-bold text-brand-yellow sm:text-2xl">
+              <p className="mt-4 font-display text-2xl font-bold text-brand-yellow sm:text-3xl">
                 {h.hero.line2}
               </p>
-              <p className="mt-3 text-lg font-bold text-white/90 sm:text-xl">{h.hero.line3}</p>
+              <p className="mt-3 text-xl font-bold text-white/90 sm:text-2xl">{h.hero.line3}</p>
               <StoreButtons content="home-hero" className="mt-8 max-w-lg" />
             </div>
             <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-[560px]">
@@ -373,39 +372,6 @@ export function Home() {
               </a>
             );
           })}
-          {giftPicks.map((pick) => (
-            <a
-              key={pick.id}
-              href={pick.link_url}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="group overflow-hidden rounded-3xl bg-white shadow-soft transition-all hover:-translate-y-1.5 hover:shadow-lift"
-            >
-              <div className="overflow-hidden">
-                <img
-                  src={pick.image_url}
-                  alt={pick.title}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-6">
-                <h3 className="font-display text-xl font-extrabold text-brand-navy">{pick.title}</h3>
-                <ul className="mt-3 space-y-1.5">
-                  {pick.points.filter(Boolean).map((pt) => (
-                    <li key={pt} className="flex items-center gap-2 text-sm font-bold text-brand-navy/65">
-                      <Icon name="check" className="h-3.5 w-3.5 shrink-0 text-brand-green" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-blue">
-                  {pick.cta}
-                  <Icon name="arrow" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </span>
-              </div>
-            </a>
-          ))}
         </div>
       </section>
 
