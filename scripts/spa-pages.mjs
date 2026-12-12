@@ -5,7 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 const SITE = "https://kidami-ent.com";
 const AMAZON =
   "https://www.amazon.com/stores/KIDAMI/page/546B9750-2336-4B85-8F2F-2C57C2997542";
-const WALMART = "https://www.walmart.com/seller/10003181114";
+const WALMART = "https://www.walmart.com/seller/103159727";
 
 const dist = path.resolve("dist");
 const indexPath = path.join(dist, "index.html");

@@ -13,7 +13,7 @@ export const audiences: { key: Audience; img: string }[] = [
 /** Real storefronts */
 export const AMAZON_STORE =
   "https://www.amazon.com/stores/KIDAMI/page/546B9750-2336-4B85-8F2F-2C57C2997542";
-export const WALMART_STORE = "https://www.walmart.com/seller/10003181114";
+export const WALMART_STORE = "https://www.walmart.com/seller/103159727";
 
 export function amazonCta(content: string): string {
   return `${AMAZON_STORE}?utm_source=kidami_site&utm_medium=cta&utm_campaign=brand_portal&utm_content=${content}`;
