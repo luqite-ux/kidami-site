@@ -64,13 +64,24 @@
     <!-- Hide the crawler text so visitors never see a wall of unstyled copy before the app paints. -->
     <style>
       html, body { margin: 0; background: #fff7e8; }
-      #boot {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      #fallback {
+        font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: #16244c;
+        background: #fff7e8;
       }
-      #boot img { width: 168px; height: auto; }
+      #fallback a { color: inherit; text-decoration: none; }
+      .fb-bar, .fb-hero, .fb-products { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+      .fb-bar { display: flex; align-items: center; gap: 18px; }
+      .fb-bar img { width: 120px; height: auto; }
+      .fb-bar nav { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 700; font-size: 14px; }
+      .fb-hero h1 { margin: 12px 0 8px; font-size: 40px; line-height: 1.15; }
+      .fb-hero p { margin: 0 0 18px; font-size: 18px; }
+      .fb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .fb-buy, .fb-ghost { display: inline-block; border-radius: 999px; padding: 12px 18px; font-weight: 800; }
+      .fb-buy { background: #f4581c; color: #fff; }
+      .fb-ghost { background: #fff; border: 1px solid #16244c; }
+      .fb-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding-bottom: 40px; }
+      .fb-products a { display: block; background: #fff; border-radius: 18px; padding: 14px; font-weight: 800; box-shadow: 0 8px 24px rgba(22,36,76,.08); }
       #seo {
         position: absolute;
         width: 1px;
@@ -127,8 +138,36 @@
   </head>
   <body>
     <div id="root">
-      <div id="boot">
-        <img src="/logo.png" alt="KIDAMI" width="168" height="64" />
+      <div id="fallback">
+        <div class="fb-bar">
+          <img src="/logo.png" alt="KIDAMI" width="120" height="46" />
+          <nav>
+            <a href="/products">Products</a>
+            <a href="/explore">Inspiration</a>
+            <a href="/learn">STEM &amp; Learning</a>
+            <a href="/faq">FAQ</a>
+            <a href="/about">Our Story</a>
+            <a href="/contact">Help Center</a>
+          </nav>
+        </div>
+        <section class="fb-hero">
+          <h1>A Companion of Childhood, A Keeper of Memories.</h1>
+          <p>Premium zinc-alloy toy cars &amp; magnetic board games.</p>
+          <div class="fb-actions">
+            <a class="fb-buy" href="https://www.amazon.com/stores/KIDAMI/page/546B9750-2336-4B85-8F2F-2C57C2997542">Shop on Amazon</a>
+            <a class="fb-ghost" href="https://www.walmart.com/seller/10003181114">Shop on Walmart</a>
+          </div>
+        </section>
+        <section class="fb-products">
+          <a href="/products/offroad-6x6-set">6x6 Off-Road Pull Back Die Cast Metal Toy Cars (4-Pack)</a>
+          <a href="/products/city-heroes-collection">City Heroes Toy Cars for Kids — 9 Realistic Pull Back Vehicles</a>
+          <a href="/products/classic-5-pack">Classic 1:64 Diecast Cars Toy Car Gift Set (5-Pack)</a>
+          <a href="/products/magnetic-ludo">Magnetic Ludo Board Game</a>
+          <a href="/products/rescue-city-fleet">Rescue &amp; City Die Cast Cars (5-Pack)</a>
+          <a href="/products/speed-case-8">8 Die Cast Sports Cars with Carrying Case</a>
+          <a href="/products/city-bus-set">City Bus Die Cast Set (5-Pack)</a>
+          <a href="/products/table-foosball">Tabletop Foosball Game</a>
+        </section>
       </div>
     </div>
     <div id="seo" inert><!--spa-root-->

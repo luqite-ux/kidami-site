@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { langCodes, stripLang, withLang } from "../i18n/core";
-import { supabase } from "./supabase";
-import { TABLES } from "./supabase";
+import { loadSupabase } from "./loadSupabase";
 
 const SITE = "KIDAMI";
 const BASE_URL = "https://kidami-ent.com";
@@ -32,7 +31,10 @@ interface DbSeo {
 function useDbSeo(pagePath: string, lang: string): DbSeo | null {
   const [seo, setSeo] = useState<DbSeo | null>(null);
   useEffect(() => {
-    supabase
+    let cancel = false;
+    void loadSupabase().then(({ supabase, TABLES }) => {
+      if (cancel) return;
+      void supabase
       .from(TABLES.seoSettings)
       .select("title,description,keywords,og_title,og_description,og_image_url,canonical_url,robots_meta,json_ld")
       .eq("page_path", pagePath)
@@ -40,8 +42,12 @@ function useDbSeo(pagePath: string, lang: string): DbSeo | null {
       .eq("is_active", true)
       .single()
       .then(({ data, error }) => {
-        if (!error && data) setSeo(data as DbSeo);
+        if (!cancel && !error && data) setSeo(data as DbSeo);
       });
+    });
+    return () => {
+      cancel = true;
+    };
   }, [pagePath, lang]);
   return seo;
 }

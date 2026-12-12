@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
-import { TABLES } from "../lib/supabase";
+import { loadSupabase } from "../lib/loadSupabase";
 import { products as staticProducts } from "../data/products";
 
 // Products
@@ -38,12 +37,20 @@ export function useProducts(category?: string) {
       : staticProducts) as unknown as Product[];
     setProducts(seed);
     setLoading(true);
-    let q = supabase.from(TABLES.products).select("*").eq("is_active", true).order("sort_order");
-    if (category) q = q.eq("category", category);
-    q.then(({ data, error }) => {
-      if (!error && data && data.length > 0) setProducts(data as Product[]);
-      setLoading(false);
+    let cancel = false;
+    void loadSupabase().then(({ supabase, TABLES }) => {
+      if (cancel) return;
+      let q = supabase.from(TABLES.products).select("*").eq("is_active", true).order("sort_order");
+      if (category) q = q.eq("category", category);
+      void q.then(({ data, error }) => {
+        if (cancel) return;
+        if (!error && data && data.length > 0) setProducts(data as Product[]);
+        setLoading(false);
+      });
     });
+    return () => {
+      cancel = true;
+    };
   }, [category]);
 
   return { products, loading };
@@ -58,16 +65,24 @@ export function useProduct(slug: string) {
   useEffect(() => {
     setProduct((staticProducts.find((p) => p.slug === slug) as unknown as Product) ?? null);
     setLoading(true);
-    supabase
-      .from(TABLES.products)
-      .select("*")
-      .eq("slug", slug)
-      .eq("is_active", true)
-      .single()
-      .then(({ data, error }) => {
-        if (!error && data) setProduct(data as Product);
-        setLoading(false);
-      });
+    let cancel = false;
+    void loadSupabase().then(({ supabase, TABLES }) => {
+      if (cancel) return;
+      void supabase
+        .from(TABLES.products)
+        .select("*")
+        .eq("slug", slug)
+        .eq("is_active", true)
+        .single()
+        .then(({ data, error }) => {
+          if (cancel) return;
+          if (!error && data) setProduct(data as Product);
+          setLoading(false);
+        });
+    });
+    return () => {
+      cancel = true;
+    };
   }, [slug]);
 
   return { product, loading };
@@ -90,14 +105,16 @@ export function useArticles() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    supabase
-      .from(TABLES.articles)
-      .select("*")
-      .eq("is_published", true)
-      .then(({ data, error }) => {
-        if (!error && data) setArticles(data as Article[]);
-        setLoading(false);
-      });
+    void loadSupabase().then(({ supabase, TABLES }) => {
+      void supabase
+        .from(TABLES.articles)
+        .select("*")
+        .eq("is_published", true)
+        .then(({ data, error }) => {
+          if (!error && data) setArticles(data as Article[]);
+          setLoading(false);
+        });
+    });
   }, []);
 
   return { articles, loading };
@@ -118,13 +135,15 @@ export function useReviews() {
   const [reviews, setReviews] = useState<Review[]>([]);
 
   useEffect(() => {
-    supabase
-      .from(TABLES.reviews)
-      .select("*")
-      .eq("is_approved", true)
-      .then(({ data, error }) => {
-        if (!error && data) setReviews(data as Review[]);
-      });
+    void loadSupabase().then(({ supabase, TABLES }) => {
+      void supabase
+        .from(TABLES.reviews)
+        .select("*")
+        .eq("is_approved", true)
+        .then(({ data, error }) => {
+          if (!error && data) setReviews(data as Review[]);
+        });
+    });
   }, []);
 
   return reviews;
@@ -148,16 +167,18 @@ export function useSeo(pagePath: string, lang: string = "en") {
   const [seo, setSeo] = useState<SeoData | null>(null);
 
   useEffect(() => {
-    supabase
-      .from(TABLES.seoSettings)
-      .select("*")
-      .eq("page_path", pagePath)
-      .eq("lang_code", lang)
-      .eq("is_active", true)
-      .single()
-      .then(({ data, error }) => {
-        if (!error && data) setSeo(data as SeoData);
-      });
+    void loadSupabase().then(({ supabase, TABLES }) => {
+      void supabase
+        .from(TABLES.seoSettings)
+        .select("*")
+        .eq("page_path", pagePath)
+        .eq("lang_code", lang)
+        .eq("is_active", true)
+        .single()
+        .then(({ data, error }) => {
+          if (!error && data) setSeo(data as SeoData);
+        });
+    });
   }, [pagePath, lang]);
 
   return seo;
@@ -168,14 +189,16 @@ export function useSiteSetting(key: string): string {
   const [value, setValue] = useState("");
 
   useEffect(() => {
-    supabase
-      .from(TABLES.siteSettings)
-      .select("value")
-      .eq("key", key)
-      .single()
-      .then(({ data, error }) => {
-        if (!error && data) setValue(data.value);
-      });
+    void loadSupabase().then(({ supabase, TABLES }) => {
+      void supabase
+        .from(TABLES.siteSettings)
+        .select("value")
+        .eq("key", key)
+        .single()
+        .then(({ data, error }) => {
+          if (!error && data) setValue(data.value);
+        });
+    });
   }, [key]);
 
   return value;
@@ -191,12 +214,14 @@ export function useGeoSettings() {
   const [geo, setGeo] = useState<GeoData[]>([]);
 
   useEffect(() => {
-    supabase
-      .from(TABLES.geoSettings)
-      .select("*")
-      .then(({ data, error }) => {
-        if (!error && data) setGeo(data as GeoData[]);
-      });
+    void loadSupabase().then(({ supabase, TABLES }) => {
+      void supabase
+        .from(TABLES.geoSettings)
+        .select("*")
+        .then(({ data, error }) => {
+          if (!error && data) setGeo(data as GeoData[]);
+        });
+    });
   }, []);
 
   return geo;
@@ -258,14 +283,16 @@ export function useGiftPicks() {
   const [picks, setPicks] = useState<GiftPick[]>(fallbackGiftPicks);
 
   useEffect(() => {
-    supabase
-      .from(TABLES.giftPicks)
-      .select("id,title,points,cta,link_url,image_url,sort_order")
-      .eq("is_active", true)
-      .order("sort_order")
-      .then(({ data, error }) => {
-        if (!error && data && data.length > 0) setPicks(data as GiftPick[]);
-      });
+    void loadSupabase().then(({ supabase, TABLES }) => {
+      void supabase
+        .from(TABLES.giftPicks)
+        .select("id,title,points,cta,link_url,image_url,sort_order")
+        .eq("is_active", true)
+        .order("sort_order")
+        .then(({ data, error }) => {
+          if (!error && data && data.length > 0) setPicks(data as GiftPick[]);
+        });
+    });
   }, []);
 
   return picks;

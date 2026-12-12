@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { supabase, TABLES } from "../lib/supabase";
+import { loadSupabase } from "./loadSupabase";
 
 function sessionId(): string {
   const key = "kidami_sid";
@@ -58,7 +58,8 @@ export function VisitTracker() {
     const path = (location.pathname + location.search).slice(0, 240);
 
     const send = () => {
-      void supabase
+      void loadSupabase().then(({ supabase, TABLES }) =>
+        supabase
         .from(TABLES.visits)
         .insert({
           path,
@@ -71,7 +72,8 @@ export function VisitTracker() {
         })
         .then(({ error }) => {
           if (error) console.warn("[KIDAMI stats]", error.message);
-        });
+        })
+      );
     };
 
     send();
